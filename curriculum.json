@@ -806,9 +806,9 @@
         },
         {
           "track": "go",
-          "title": "Hexagonal architecture in Go",
-          "focus": "Ports as interfaces, adapters as packages.",
-          "path": "go/32-hexagonal-architecture-in-go.md"
+          "title": "io.Reader and io.Writer composition",
+          "focus": "How small stdlib interfaces compose into streaming code.",
+          "path": "go/32-io-reader-and-io-writer-composition.md"
         },
         {
           "track": "react",
@@ -830,9 +830,9 @@
         },
         {
           "track": "go",
-          "title": "Clean Architecture in Go: what to keep",
-          "focus": "Avoiding Java-style layering in Go.",
-          "path": "go/33-clean-architecture-in-go-what-to-keep.md"
+          "title": "Iterators: range-over-func",
+          "focus": "iter.Seq, iter.Seq2 and how for-range over functions works.",
+          "path": "go/33-iterators-range-over-func.md"
         },
         {
           "track": "react",
@@ -854,15 +854,15 @@
         },
         {
           "track": "go",
-          "title": "DDD tactical patterns in Go",
-          "focus": "Aggregates and value objects with Go types.",
-          "path": "go/34-ddd-tactical-patterns-in-go.md"
+          "title": "Reflection and struct tags",
+          "focus": "How reflect works, what it costs, and how encoding/json uses it.",
+          "path": "go/34-reflection-and-struct-tags.md"
         },
         {
           "track": "react",
-          "title": "Layered frontend architecture",
-          "focus": "UI, application logic and data access layers in React.",
-          "path": "react/34-layered-frontend-architecture.md"
+          "title": "Portals, modals and focus",
+          "focus": "Rendering outside the parent DOM tree.",
+          "path": "react/34-portals-modals-and-focus.md"
         }
       ]
     },
@@ -878,9 +878,9 @@
         },
         {
           "track": "go",
-          "title": "Domain events in Go",
-          "focus": "Raising and dispatching events inside a service.",
-          "path": "go/35-domain-events-in-go.md"
+          "title": "Code generation with go generate",
+          "focus": "stringer, sqlc, protoc and when generated code beats reflection.",
+          "path": "go/35-code-generation-with-go-generate.md"
         },
         {
           "track": "react",
@@ -908,9 +908,9 @@
         },
         {
           "track": "react",
-          "title": "BFF from the frontend's side",
-          "focus": "What a client-specific API changes for React.",
-          "path": "react/36-bff-from-the-frontend-s-side.md"
+          "title": "useSyncExternalStore",
+          "focus": "Subscribing to stores outside React correctly.",
+          "path": "react/36-usesyncexternalstore.md"
         }
       ]
     },
@@ -950,9 +950,9 @@
         },
         {
           "track": "go",
-          "title": "Implementing the outbox in Go",
-          "focus": "Transaction plus relay worker.",
-          "path": "go/38-implementing-the-outbox-in-go.md"
+          "title": "Time in Go: timers, tickers and monotonic clocks",
+          "focus": "time.Time, durations, and the timer pitfalls.",
+          "path": "go/38-time-in-go-timers-tickers-and-monotonic-clocks.md"
         },
         {
           "track": "react",
@@ -974,9 +974,9 @@
         },
         {
           "track": "go",
-          "title": "Idempotent consumers in Go",
-          "focus": "Dedup keys and safe retries.",
-          "path": "go/39-idempotent-consumers-in-go.md"
+          "title": "embed and static assets",
+          "focus": "Shipping files inside the binary.",
+          "path": "go/39-embed-and-static-assets.md"
         },
         {
           "track": "react",
@@ -1430,9 +1430,9 @@
         },
         {
           "track": "go",
-          "title": "Modular monolith in Go",
-          "focus": "Enforcing module boundaries inside one binary.",
-          "path": "go/58-modular-monolith-in-go.md"
+          "title": "Static analysis: go vet, staticcheck and custom analyzers",
+          "focus": "What the tools catch and how they work.",
+          "path": "go/58-static-analysis-go-vet-staticcheck-and-custom-analyzers.md"
         },
         {
           "track": "react",

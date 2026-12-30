@@ -28,7 +28,7 @@ if goal_path.exists():
     ticked = set(re.findall(r"^- \[x\] \*\*Practice:\*\* (.+)$", goal_path.read_text(), re.M))
 
 g = ["# My goal: become a Software Architect\n",
-     "Eight steps. Each step has architecture articles to read (with matching Go and React articles on the same days) "
+     "Eight steps on the architecture track. Each step has general software architecture articles to read "
      "and one practice task to do on a real system. Tick the practice task yourself by changing `[ ]` to `[x]`.\n"]
 cur = nxt["step"] if nxt else None
 for s in steps:
@@ -54,8 +54,8 @@ goal_path.write_text("\n".join(g) + "\n")
 # ---------- README.md ----------
 r = ["# Go-React-Fun\n",
      "Daily reading on the way to becoming a **Software Architect**. Every day has **3 articles**: "
-     "one architecture pattern, one Go article and one React article. Architecture is the main track; "
-     "Go and React show how the ideas look in real backend and frontend code, so you can review it.\n",
+     "one general software architecture article (the main track, not tied to any language), "
+     "one Go article and one React article. The three are independent of each other.\n",
      "➡️ **My goal and progress in simple steps: [GOAL.md](GOAL.md)**\n",
      "## Progress\n"]
 total = len(days)

@@ -80,11 +80,11 @@ function DeviceList({ devices }: { devices: Device[] }) {
 
 Better still, the analytics call belongs in an event handler or a data layer, not in the component at all.
 
-## Why it matters for architecture
+## Why it matters
 
-- **State is the architecture.** If the UI is a function of state, the important design question in a React app is *where each piece of state lives and who owns it* (Day 4). Most React bugs and performance problems trace back to state in the wrong place.
-- **Purity enables the advanced features.** Concurrent rendering, Suspense, Server Components and the React Compiler all depend on render being pure. Code that breaks purity breaks them.
-- **It mirrors backend thinking.** Today's architecture article says to make expensive decisions deliberately. In React, the expensive decisions are state ownership and data flow; component markup is cheap to change.
+- **State decides everything.** If the UI is a function of state, the main question in any React app is *where each piece of state lives and who owns it* (Day 4). Most React bugs and slow screens trace back to state in the wrong place.
+- **Purity unlocks modern React.** Concurrent rendering, Suspense, Server Components and the React Compiler all assume render is pure. Code that breaks purity breaks them in subtle ways.
+- **"Re-render" is not a bug.** Knowing that a re-render is just a function call plus a comparison stops you from optimising things that don't need it.
 
 ## Review checklist
 

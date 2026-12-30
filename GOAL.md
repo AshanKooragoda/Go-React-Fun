@@ -1,6 +1,6 @@
 # My goal: become a Software Architect
 
-Eight steps. Each step has architecture articles to read (with matching Go and React articles on the same days) and one practice task to do on a real system. Tick the practice task yourself by changing `[ ]` to `[x]`.
+Eight steps on the architecture track. Each step has general software architecture articles to read and one practice task to do on a real system. Tick the practice task yourself by changing `[ ]` to `[x]`.
 
 ## Step 1: Think like an architect  ·  👉 Now
 

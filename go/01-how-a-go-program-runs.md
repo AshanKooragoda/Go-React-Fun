@@ -102,11 +102,11 @@ func run(ctx context.Context) error {
 
 Everything the service depends on is visible in one place, errors are handled, and `defer` runs because only the outer `main` calls `os.Exit`.
 
-## Why it matters for architecture
+## Why it matters
 
-- **Deployment model:** one static binary means tiny container images, fast start-up and easy rollouts. That makes Go a good fit for microservices, sidecars and edge or IoT devices (see today's architecture article on expensive-to-change decisions; the runtime platform is one of them).
-- **Composition root:** `main` is where the architecture becomes concrete. Reading a service's `main.go` is the fastest way to see its real components and dependencies.
-- **Lifecycle:** because `main` returning kills everything, start-up and shutdown order is a design concern, not a detail.
+- **Deployment is simple:** one static binary means tiny container images, fast start-up and easy cross-compiling for servers, ARM devices and CLIs.
+- **`main` tells the story:** when `main` (or a `run` function) builds every dependency explicitly, reading `main.go` is the fastest way to understand what a service really depends on.
+- **Start-up and shutdown order matter:** because `main` returning stops everything, a service needs an explicit way to finish in-flight work before exiting.
 
 ## Review checklist
 

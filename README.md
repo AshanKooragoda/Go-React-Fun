@@ -1,6 +1,6 @@
 # Go-React-Fun
 
-Daily reading on the way to becoming a **Software Architect**. Every day has **3 articles**: one architecture pattern, one Go article and one React article. Architecture is the main track; Go and React show how the ideas look in real backend and frontend code, so you can review it.
+Daily reading on the way to becoming a **Software Architect**. Every day has **3 articles**: one general software architecture article (the main track, not tied to any language), one Go article and one React article. The three are independent of each other.
 
 ➡️ **My goal and progress in simple steps: [GOAL.md](GOAL.md)**
 
@@ -70,19 +70,19 @@ Daily reading on the way to becoming a **Software Architect**. Every day has **3
 | 29 | API gateway pattern | Transactions across layers | Routing and nested layouts |  |
 | 30 | Backend for Frontend (BFF) | sqlc vs ORM vs raw SQL | Code splitting and lazy loading |  |
 | 31 | Messaging: queues and publish/subscribe | Database migrations in Go | State management landscape |  |
-| 32 | Idempotent consumers | Hexagonal architecture in Go | URL as state |  |
-| 33 | Transactional outbox | Clean Architecture in Go: what to keep | Frontend project structure |  |
-| 34 | Saga pattern | DDD tactical patterns in Go | Layered frontend architecture |  |
-| 35 | Event sourcing | Domain events in Go | Typed API clients from OpenAPI |  |
-| 36 | Service mesh and sidecar | gRPC and Protocol Buffers | BFF from the frontend's side |  |
+| 32 | Idempotent consumers | io.Reader and io.Writer composition | URL as state |  |
+| 33 | Transactional outbox | Iterators: range-over-func | Frontend project structure |  |
+| 34 | Saga pattern | Reflection and struct tags | Portals, modals and focus |  |
+| 35 | Event sourcing | Code generation with go generate | Typed API clients from OpenAPI |  |
+| 36 | Service mesh and sidecar | gRPC and Protocol Buffers | useSyncExternalStore |  |
 
 ### Step 5: Own the data
 
 | Day | Architecture | Go | React | |
 |---|---|---|---|---|
 | 37 | Database per service vs shared database | Messaging clients in Go: NATS and Kafka | TypeScript patterns in React |  |
-| 38 | CAP and PACELC | Implementing the outbox in Go | Discriminated unions for UI states |  |
-| 39 | Consistency models | Idempotent consumers in Go | Design systems |  |
+| 38 | CAP and PACELC | Time in Go: timers, tickers and monotonic clocks | Discriminated unions for UI states |  |
+| 39 | Consistency models | embed and static assets | Design systems |  |
 | 40 | Replication and read replicas | Caching in Go: in-process, Redis, singleflight | Styling architecture |  |
 | 41 | Partitioning and sharding | Retries with backoff and jitter in Go | Accessibility as architecture |  |
 | 42 | Caching patterns | Circuit breakers and rate limiting in Go | Auth in the browser |  |
@@ -111,7 +111,7 @@ Daily reading on the way to becoming a **Software Architect**. Every day has **3
 | 55 | Multi-tenancy patterns | Authentication middleware in Go | Micro-frontends |  |
 | 56 | Deployment patterns: blue-green and canary | Multi-tenancy in Go services | Monorepos for frontend and backend |  |
 | 57 | Feature flags as architecture | Building and containerizing Go | Build tooling: what Vite does |  |
-| 58 | Strangler fig pattern | Modular monolith in Go | Internationalization and theming |  |
+| 58 | Strangler fig pattern | Static analysis: go vet, staticcheck and custom analyzers | Internationalization and theming |  |
 
 ### Step 8: Lead as an architect
 

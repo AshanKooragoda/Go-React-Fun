@@ -4,135 +4,139 @@
 
 ## In one paragraph
 
-Software architecture is the set of decisions about a system that are **expensive to change later**. Function names, loop styles and most library choices are cheap to change. Where data lives, how services talk to each other, where the boundaries between modules sit, and what the API contract with clients looks like are expensive. Architecture exists to make those expensive decisions deliberately, based on the **quality attributes** the system needs (how fast, how available, how secure, how cheap, how easy to change), instead of letting them happen by accident in a pull request.
+Software architecture is the set of decisions about a system that are **expensive to change later**. Variable names, the shape of a single function or the choice of a small library are cheap to change. Where data lives, how parts of the system talk to each other, where the boundaries between components sit, and what contracts the system offers to the outside world are expensive. An architect's job is to make those expensive decisions deliberately, based on the **quality attributes** the system needs (how fast, how available, how secure, how cheap to run, how easy to change), and to make sure everyone understands why.
 
-## The concept
+## The problem it solves
 
-### Architecture is about cost of change, not about diagrams
+Every system has an architecture, whether anyone designed it or not. Without deliberate decisions, the architecture is whatever accumulated from hundreds of small, local choices. That usually works until the system has to grow, scale, or change direction. Then teams discover that:
 
-A useful working definition (popularised by Martin Fowler and Ralph Johnson): architecture is *"the decisions you wish you could get right early"*, because reversing them later costs a lot. Diagrams are just a way to communicate those decisions.
+- a feature that should take a week takes a quarter, because everything depends on everything,
+- one slow component takes the whole product down,
+- the database has become a shared contract that nobody can change,
+- nobody remembers why things were built this way.
 
-You can sort any decision by how hard it is to undo:
+Architecture exists to prevent this by making the expensive choices visible, intentional and documented.
 
-| Cheap to change (code level) | Expensive to change (architecture level) |
+## How it works
+
+### 1. Architecture is about cost of change
+
+A widely used definition (from Ralph Johnson, popularised by Martin Fowler): architecture is *"the decisions you wish you could get right early in a project"* and *"the important stuff, whatever that is"*. "Important" mostly means **hard to reverse**.
+
+| Cheap to change (design level) | Expensive to change (architecture level) |
 |---|---|
-| Variable and function names | Database choice and schema shape |
-| A loop vs a `slices` helper | Sync HTTP calls vs async events between services |
-| Which logging call to use | Module/service boundaries and who owns which data |
-| Internal struct layout | Public API contracts (REST, gRPC, protobuf field numbers) |
-| React component internals | Rendering strategy (client-side vs server-side) |
-| | Auth model, tenancy model, deployment model |
+| Names, code structure inside a module | Boundaries between modules or services, and who owns which data |
+| Choice of a utility library | Choice of datastore and data model |
+| Internal algorithms | Communication style: synchronous calls vs asynchronous messages |
+| UI layout details | Public contracts: APIs, event formats, file formats |
+| Log message wording | Deployment model: one deployable vs many, cloud vs on-premises vs edge |
+| | Security model: how identity and trust work across the system |
 
-The right-hand column is what a reviewer must notice, because a single PR can quietly lock it in.
+Amazon calls these **one-way doors** (hard to walk back through) and **two-way doors** (easy to reverse). Two-way doors should be decided quickly by the team. One-way doors deserve real analysis.
 
-### Quality attributes drive the decisions
+### 2. Quality attributes drive the decisions
 
-You don't choose architecture by taste. You choose it by asking which qualities matter most for *this* system:
+You don't pick an architecture by taste. You pick it to achieve the qualities the business needs. These are called **quality attributes**, **architecture characteristics** or informally the "-ilities":
 
-- **Performance / latency**: how fast must a request complete? (p50, p99)
-- **Availability**: how much downtime is acceptable? (99.9% ≈ 8.8 h/year; 99.99% ≈ 53 min/year)
-- **Scalability**: how does it behave at 10× load?
-- **Changeability / maintainability**: how cheaply can the team add features?
-- **Security**: what happens if a component is compromised?
-- **Operability / observability**: can you tell what is going wrong in production?
-- **Cost**: infrastructure and team cost.
+- **Performance**: how fast does a request complete (typical and worst case)?
+- **Availability**: how much downtime is acceptable? 99.9% allows about 8.8 hours a year; 99.99% about 53 minutes.
+- **Scalability**: what happens at 10× the users or data?
+- **Elasticity**: can it handle sudden spikes, like a ticket sale opening?
+- **Maintainability / changeability**: how cheaply can features be added?
+- **Security**: what is the impact if one part is compromised?
+- **Observability**: can you tell what is wrong in production?
+- **Cost**: of infrastructure, and of the team needed to run it.
 
-These qualities **conflict**. Higher availability usually means more replicas, more coordination, more cost. More flexibility usually means more indirection and less raw performance. Architecture is the practice of choosing which trade-offs to make, and writing down why.
+Functional requirements say *what* the system does. Quality attributes say *how well* it must do it, and they are what shape the architecture. Two systems with identical features (say, a small internal booking tool and a national train ticketing site) can need completely different architectures.
 
-### Two laws worth remembering
+### 3. Everything is a trade-off
 
-1. **Everything is a trade-off.** If a design seems to have no downside, you have not found it yet. (From *Fundamentals of Software Architecture*, Richards & Ford.)
-2. **"Why" matters more than "how".** The code shows *how*. Only the people (or an ADR, see Day 8) can tell you *why*. That's why reviewers should ask "why this approach?" on any expensive-to-change decision.
+Quality attributes conflict:
 
-### Where architecture shows up in a Go + React system
+- More **availability** needs redundancy, which adds **cost** and complexity.
+- More **scalability** through distribution adds network failures and weakens **consistency**.
+- More **flexibility** (plug-ins, abstraction layers) can cost **performance** and **simplicity**.
+- Strong **security** controls can slow **time to market** and hurt **usability**.
 
-- **Go backend:** package and service boundaries, how handlers reach the database, sync vs async communication, timeouts and retries, how the service starts and stops.
-- **React frontend:** where state lives, how data is fetched and cached, client vs server rendering, the contract with the backend.
-- **Between them:** API shape, auth flow, realtime channels, deployment and rollout.
+The "first law of software architecture" from *Fundamentals of Software Architecture* (Richards & Ford): **everything in software architecture is a trade-off.** If you think you've found a design with no downside, you haven't found the downside yet. The second law: **why is more important than how.** Anyone can read how a system was built; only documentation or memory tells you why.
+
+### 4. What architects actually do
+
+- Identify which quality attributes matter most, and agree on them with the business.
+- Choose the architecture style and key structures to support them.
+- Make, document and communicate the expensive decisions (Day 8 covers Architecture Decision Records).
+- Keep the architecture healthy as the system evolves, and keep it understandable for the teams who build it.
 
 ## Picture it
 
 ```mermaid
 flowchart LR
-    Q["Quality attributes<br/>(latency, availability,<br/>cost, changeability, security)"] --> D{"Decision"}
-    D -->|cheap to reverse| C["Code-level choice<br/>Let the developer decide"]
-    D -->|expensive to reverse| A["Architecture decision<br/>Discuss, document (ADR),<br/>review carefully"]
-    A --> T["Trade-offs accepted<br/>e.g. more cost for<br/>more availability"]
+    B["Business goals<br/>and constraints"] --> Q["Quality attributes<br/>(availability, performance,<br/>scalability, cost, security...)"]
+    Q --> D{"Decision"}
+    D -->|"two-way door<br/>(cheap to reverse)"| T["Team decides quickly<br/>in normal design work"]
+    D -->|"one-way door<br/>(expensive to reverse)"| A["Architecture decision<br/>analyse options, accept trade-offs,<br/>write it down"]
 ```
 
-## How it looks in real code
+## A real-world example
 
-The same small PR can contain both kinds of decision. A reviewer should spend effort in proportion to the cost of change.
+Imagine an online food-delivery platform.
 
-```go
-// Cheap: an internal helper. Fine to accept and refactor later.
-func formatDeviceID(id string) string { return strings.ToUpper(id) }
+- **Business goal:** win a new city in time for a big sporting event, when order volume spikes 20×.
+- **Quality attributes that matter most:** elasticity (spikes), availability (lost orders cost money and trust), and time to market.
+- **An expensive decision:** should order placement synchronously call the restaurant, payment and courier systems in one request, or accept the order, store it, and process the rest asynchronously with messages?
+  - Synchronous is simpler to build and reason about, but if the courier system is slow, customers can't place orders at all. Availability of the whole flow becomes the *product* of each system's availability.
+  - Asynchronous keeps order placement up when downstream systems struggle, but introduces eventual consistency ("your order is confirmed, a courier will be assigned shortly"), more moving parts, and harder debugging.
+- **Cheap decisions in the same project:** the order confirmation email template, how prices are rounded in the UI, the internal structure of the menu service.
 
-// Expensive: this PR makes the device service call the billing service
-// synchronously on every heartbeat. It quietly couples the availability of
-// device ingestion to billing, and adds latency to a hot path.
-func (s *Service) HandleHeartbeat(ctx context.Context, hb Heartbeat) error {
-    if err := s.billing.RecordUsage(ctx, hb.DeviceID); err != nil { // <-- architecture decision
-        return err
-    }
-    return s.repo.SaveHeartbeat(ctx, hb)
-}
-```
-
-The second function compiles and works in a demo. In review, the right question is not "is this code correct?" but "do we want device ingestion to fail when billing is down?" That's an architecture question hidden in three lines.
-
-On the React side, the same pattern:
-
-```tsx
-// Expensive-to-change: choosing to keep server data in a global store
-// shapes every screen that follows.
-const useStore = create(set => ({ devices: [], setDevices: (d) => set({ devices: d }) }));
-```
+The architect spends most of their effort on the first kind, and lets the team move fast on the second.
 
 ## Trade-offs
 
-- **Spending time on architecture up front** reduces costly rewrites, but over-designing a system whose needs are unknown wastes time and adds complexity. Aim to defer decisions you can, and make the ones you can't defer explicitly.
-- **Reversible decisions** (two-way doors) should be made fast. **Irreversible ones** (one-way doors) deserve a design discussion.
+- **Too little up-front architecture** leads to accidental structure that becomes expensive later.
+- **Too much up-front architecture** (big design up front) wastes effort on guesses and adds complexity the system may never need.
+- A good balance: decide one-way doors early and deliberately, defer everything else until you have real information, and design so that more decisions become two-way doors (for example, by hiding a datastore behind a clear interface).
 
-## Code review checklist
+## Related ideas
 
-- Does this change quietly make an expensive-to-change decision (new dependency between services, new datastore, public API change, new shared state)?
-- If yes, is the "why" written down in the PR description or an ADR?
-- Which quality attribute does it improve, and which does it make worse?
-- Does it add a synchronous dependency on a hot path?
-- Does it change a public contract (API, protobuf, DB schema) in a way old clients or old code can't handle?
-- Is the reviewer effort proportional: light on cheap choices, careful on expensive ones?
+- **Architecture vs design:** design is the many local decisions inside the structure; architecture is the structure itself. The line is blurry and based on cost of change.
+- **Architecture styles** (Step 2): layered, microservices, event-driven and others are named, reusable answers to "what overall structure fits these quality attributes?"
+- **Evolutionary architecture** (Day 59): treating the architecture as something that keeps changing, guarded by automated checks.
 
-## Common mistakes in AI-generated code
+## Architect's checklist
 
-- **Silent coupling:** AI often "just calls" another service or package to make a feature work, without considering availability or ownership of that data.
-- **Inventing infrastructure:** introducing a cache, queue or new table because it seems tidy, without a quality attribute that needs it.
-- **Ignoring existing boundaries:** reaching across layers (handler → database) because it is the shortest path in the prompt's context.
-- **No "why":** generated code never explains trade-offs. The reviewer must ask.
+Ask these in any design review:
+
+- Which decisions here are one-way doors, and have we treated them as such?
+- Which 3 quality attributes matter most for this system, and does the design serve them?
+- Which quality attribute does this design make worse, and is that acceptable?
+- What would it cost to undo this decision in a year?
+- Is the "why" written down somewhere other than someone's head?
+
+## Common mistakes
+
+- **Choosing a style first** ("let's do microservices") before knowing which quality attributes matter.
+- **Treating every decision as architecture,** which slows the team, or **no decision as architecture,** which lets one-way doors slip through in ordinary code changes.
+- **Optimising for everything:** trying to maximise every quality attribute leads to an expensive, complex system that is great at nothing.
+- **No record of why:** the next architect has to guess, and often reverses good decisions.
 
 ## Check yourself
 
-1. Name three decisions in one of your current services that would be expensive to change.
-2. Why do quality attributes conflict? Give one example pair.
-3. In a PR, how do you tell an architecture decision from a code-level one?
+1. In your own words, what makes a decision "architectural"?
+2. Why can two systems with the same features need different architectures?
+3. Give one pair of quality attributes that conflict, and explain why.
 
 <details>
 <summary>Answers</summary>
 
-1. Examples: the database and schema, the protocol between services (e.g. MQTT vs HTTP), the public API contract, service boundaries, auth model.
-2. Availability vs cost (more replicas cost more); flexibility vs performance (more indirection adds overhead); consistency vs availability in distributed systems.
-3. Ask: "How much would it cost to undo this in six months?" If it touches contracts, data ownership, communication between components, or deployment, it's architectural.
+1. It's expensive or slow to reverse, and usually affects how the system is structured, how its parts communicate, how data is owned, or what contracts it exposes.
+2. Because architecture is driven by quality attributes (scale, availability, cost, security), not by features. The same features at 100 users and at 10 million users need different structures.
+3. For example availability vs cost: higher availability needs redundant components, regions and on-call people, all of which cost more. Or scalability vs consistency: spreading data across machines makes it harder to keep every copy in sync.
 
 </details>
-
-## Connects to
-
-- Next: **Day 2 · Architecture characteristics (quality attributes)**, how to identify and rank them.
-- Later in Step 1: **Day 7 · C4 model** and **Day 8 · Architecture Decision Records**, how to describe a system and write down the "why".
 
 ## Go deeper
 
 - Martin Fowler, *Software Architecture Guide*: https://martinfowler.com/architecture/
 - Mark Richards & Neal Ford, *Fundamentals of Software Architecture* (O'Reilly), chapters 1–4.
-- Simon Brown, *The C4 model*: https://c4model.com
-- Michael Nygard, *Documenting Architecture Decisions*: https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+- Len Bass, Paul Clements & Rick Kazman, *Software Architecture in Practice*, the chapters on quality attributes.
+- Gregor Hohpe, *The Software Architect Elevator* (O'Reilly), on the architect's role.
