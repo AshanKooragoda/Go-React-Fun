@@ -1,56 +1,52 @@
-# How each lesson is written
+# How the daily articles are written
 
-The reader is an experienced Go developer with some React. The goal is understanding concepts and architecture well enough to **review code**, not to practise typing code. Keep code snippets short and only there to make a concept recognisable in a review.
+The reader is an experienced Go developer with some React whose goal is to become a **Software Architect**. They read to understand concepts and patterns well enough to make design decisions and review code (including AI-written code). These are reading articles, not coding drills. Keep code snippets short and only there to make an idea recognisable.
 
 ## Daily routine
 
 1. `git pull`
-2. Find the next lesson: the first entry in `curriculum.json` whose `path` file does not exist yet.
-3. Write that file using the structure below.
-4. `python3 tools/update_readme.py`
-5. Commit as `Day <n>: <title>` and push to `main`.
+2. Find the next day: the first entry in `curriculum.json` → `days` where any of its 3 article files does not exist.
+3. Write all 3 articles for that day (Architecture, Go, React) at their `path`. Skip any that already exist.
+4. `python3 tools/update_readme.py` (updates README.md and GOAL.md)
+5. Commit as `Day <n>: <architecture title>` and push to `main`.
 
-Write exactly one lesson per day, even if days were missed.
+Write exactly one day (3 articles) per run, even if days were missed.
 
-## Lesson structure
+## Architecture article (the main one, 1,200–1,800 words)
 
 ```markdown
-# Day <n> · <Track> <trackIndex> · <Title>
+# Day <n> · Architecture · <Title>
 
-> **Question for today:** <question from curriculum.json>
+> Step <s>: <step name> · <focus from curriculum>
 
 ## In one paragraph
-Plain-language summary a teammate would understand.
-
-## The concept
-The explanation, built up step by step. Use concrete examples from Go backends
-and React frontends. Define every term the first time it appears.
-
-## Picture it
-A mermaid diagram (flowchart, sequence or C4-style) of the idea.
-
-## How it looks in real code
-One or two short snippets: what the good version looks like and what the bad
-version looks like, so it is recognisable in a PR.
-
-## Trade-offs
-When this is the right choice, when it is not, and what it costs.
-
-## Code review checklist
-- 4 to 6 concrete things to check in a PR, starting with the curriculum's reviewFocus.
-
-## Common mistakes in AI-generated code
-2 to 4 patterns AI assistants often produce for this topic, and why they are wrong.
-
-## Check yourself
-3 questions to answer without looking back. Put the answers in a collapsed
-<details> block.
-
-## Connects to
-Links to earlier lessons in this repo that relate, and what comes next.
-
-## Go deeper
-2 to 4 links to primary sources (go.dev, react.dev, well-known books or authors).
+## The problem it solves
+## How it works            (step by step; define every term)
+## Picture it              (mermaid diagram)
+## In a Go + React system  (where it shows up in a backend and a frontend; short snippets)
+## Trade-offs              (when to use, when to avoid, what it costs)
+## Related patterns        (and how they differ)
+## Architect's review checklist   (4–6 things to check in a design or PR)
+## Common mistakes         (including what AI-generated code tends to get wrong)
+## Check yourself          (3 questions, answers in a <details> block)
+## Go deeper               (2–4 primary sources)
 ```
 
-Review days (`reviews/week-NN.md`) instead list the week's lessons, give the review exercise from the curriculum, a step-by-step way to do it using the week's checklists, and a blank "My findings" section.
+## Go and React articles (600–1,000 words each)
+
+```markdown
+# Day <n> · Go|React · <Title>
+
+> <focus from curriculum>
+
+## In one paragraph
+## How it works
+## Picture it              (mermaid diagram, when it helps)
+## What good and bad look like   (short snippets)
+## Why it matters for architecture   (link to the same day's architecture article when there is a connection)
+## Review checklist        (3–5 items)
+## Check yourself          (2–3 questions, answers in <details>)
+## Go deeper               (official docs first: go.dev, react.dev)
+```
+
+Use current versions of Go and React. Link earlier articles in this repo by relative path when they relate.

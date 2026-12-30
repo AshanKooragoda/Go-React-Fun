@@ -1,6 +1,6 @@
-# Day 1 · Architecture 1 · What software architecture is
+# Day 1 · Architecture · What software architecture is
 
-> **Question for today:** Which decisions in a system are expensive to change, and what quality attributes (latency, availability, cost, changeability) drive them?
+> Step 1: Think like an architect · Which decisions are expensive to change, and which quality attributes drive them?
 
 ## In one paragraph
 
@@ -42,7 +42,7 @@ These qualities **conflict**. Higher availability usually means more replicas, m
 ### Two laws worth remembering
 
 1. **Everything is a trade-off.** If a design seems to have no downside, you have not found it yet. (From *Fundamentals of Software Architecture*, Richards & Ford.)
-2. **"Why" matters more than "how".** The code shows *how*. Only the people (or an ADR, see Day 24 of the Architecture track) can tell you *why*. That's why reviewers should ask "why this approach?" on any expensive-to-change decision.
+2. **"Why" matters more than "how".** The code shows *how*. Only the people (or an ADR, see Day 8) can tell you *why*. That's why reviewers should ask "why this approach?" on any expensive-to-change decision.
 
 ### Where architecture shows up in a Go + React system
 
@@ -127,8 +127,8 @@ const useStore = create(set => ({ devices: [], setDevices: (d) => set({ devices:
 
 ## Connects to
 
-- Next in this track: **Day 4 · Coupling and cohesion**, the main tool for judging boundaries.
-- Later: **Architecture 24 · Documenting architecture: C4 and ADRs**, how to write down the "why".
+- Next: **Day 2 · Architecture characteristics (quality attributes)**, how to identify and rank them.
+- Later in Step 1: **Day 7 · C4 model** and **Day 8 · Architecture Decision Records**, how to describe a system and write down the "why".
 
 ## Go deeper
 

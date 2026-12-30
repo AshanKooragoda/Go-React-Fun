@@ -1,171 +1,125 @@
 # Go-React-Fun
 
-Daily concept notes for understanding **software architecture**, **Go** and **React** well enough to review code with confidence, including code written by AI.
+Daily reading on the way to becoming a **Software Architect**. Every day has **3 articles**: one architecture pattern, one Go article and one React article. Architecture is the main track; Go and React show how the ideas look in real backend and frontend code, so you can review it.
 
-One lesson a day, in order. The weekly rhythm is Architecture → Go → React → Architecture → Go → React → Review. Each note explains the concept, shows a diagram, and ends with what to look for in code review.
+➡️ **My goal and progress in simple steps: [GOAL.md](GOAL.md)**
 
 ## Progress
 
-| Track | Done | |
-|---|---|---|
-| Architecture | 1 / 24 | `█░░░░░░░░░░░░░░░░░░░` |
-| Go | 0 / 24 | `░░░░░░░░░░░░░░░░░░░░` |
-| React | 0 / 24 | `░░░░░░░░░░░░░░░░░░░░` |
-| Review | 0 / 12 | `░░░░░░░░░░░░░░░░░░░░` |
-| **All** | **1 / 84** | `░░░░░░░░░░░░░░░░░░░░` |
+`░░░░░░░░░░░░░░░░░░░░` **1 / 60 days**
 
-**Next up:** Day 2 · Go · How a Go program runs
+**Current step:** 1. Think like an architect  
+**Next day:** Day 2: Architecture characteristics (quality attributes) · Goroutines and the G/M/P scheduler · Component trees and one-way data flow
 
-## Review checklist
+## Today's reading (Day 1)
 
-Everything learned so far, as things to check in a code review. It grows by one line per lesson.
+1. **Architecture:** [What software architecture is](architecture/01-what-software-architecture-is.md)
+1. **Go:** [How a Go program runs](go/01-how-a-go-program-runs.md)
+1. **React:** [UI = f(state): render, reconcile, commit](react/01-ui-f-state-render-reconcile-commit.md)
 
-- [ ] **What software architecture is** (Architecture): Does this change quietly make an expensive-to-change decision?
-
-## All lessons in order
+## All days in order
 
 
-### Week 1
+### Step 1: Think like an architect
 
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 1 | Architecture | [What software architecture is](architecture/01-what-software-architecture-is.md) | ✅ |
-| 2 | Go | How a Go program runs |  |
-| 3 | React | UI = f(state): render, reconcile, commit |  |
-| 4 | Architecture | Coupling and cohesion |  |
-| 5 | Go | Goroutines and the G/M/P scheduler |  |
-| 6 | React | Component trees and one-way data flow |  |
-| 7 | Review | Week 1 review: foundations |  |
+| Day | Architecture | Go | React | |
+|---|---|---|---|---|
+| 1 | [What software architecture is](architecture/01-what-software-architecture-is.md) | [How a Go program runs](go/01-how-a-go-program-runs.md) | [UI = f(state): render, reconcile, commit](react/01-ui-f-state-render-reconcile-commit.md) | ✅ |
+| 2 | Architecture characteristics (quality attributes) | Goroutines and the G/M/P scheduler | Component trees and one-way data flow |  |
+| 3 | Trade-off analysis | Memory: stack, heap, escape analysis, GC | What JSX really is |  |
+| 4 | Coupling and cohesion at system level | Interfaces: implicit satisfaction | Kinds of state |  |
+| 5 | Modularity and boundaries | Small, consumer-defined interfaces | Keys and identity |  |
+| 6 | SOLID at architecture scale | Composition and embedding | Effects: synchronizing with the outside world |  |
+| 7 | C4 model: describing architecture | Error handling and wrapping | Rules of hooks and custom hooks |  |
+| 8 | Architecture Decision Records | Error design across layers | Refs and escape hatches |  |
 
-### Week 2
+### Step 2: Know the architecture styles
 
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 8 | Architecture | Layered architecture |  |
-| 9 | Go | Memory: stack, heap, escape analysis, GC |  |
-| 10 | React | Kinds of state |  |
-| 11 | Architecture | Hexagonal architecture (ports and adapters) |  |
-| 12 | Go | Interfaces |  |
-| 13 | React | Keys and identity |  |
-| 14 | Review | Week 2 review: boundaries |  |
+| Day | Architecture | Go | React | |
+|---|---|---|---|---|
+| 9 | Layered architecture | Packages: boundaries and naming | Composition over configuration |  |
+| 10 | Modular monolith | Modules, versioning and internal/ | Compound components |  |
+| 11 | Hexagonal architecture (ports and adapters) | Project layout | Headless components |  |
+| 12 | Clean and Onion architecture | Dependency injection and wiring in main | Context |  |
+| 13 | Microkernel (plug-in) architecture | Functional options and configuration | Reducers and state machines |  |
+| 14 | Pipeline (pipes and filters) architecture | Channels and CSP | Re-renders and memoization |  |
+| 15 | Service-based architecture | Mutexes, atomics and the memory model | The React Compiler |  |
+| 16 | Microservices architecture | context | Server state vs client state |  |
+| 17 | Event-driven architecture | Worker pools and pipelines | TanStack Query caching model |  |
+| 18 | Space-based and serverless architectures | errgroup and structured concurrency | Suspense |  |
 
-### Week 3
+### Step 3: Model the domain
 
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 15 | Architecture | Domain-Driven Design essentials |  |
-| 16 | Go | Error handling |  |
-| 17 | React | Effects |  |
-| 18 | Architecture | Modular monolith vs microservices |  |
-| 19 | Go | Packages and modules |  |
-| 20 | React | Hooks and custom hooks |  |
-| 21 | Review | Week 3 review: domain and concurrency |  |
+| Day | Architecture | Go | React | |
+|---|---|---|---|---|
+| 19 | Domain-Driven Design: why it exists | Goroutine leaks and lifetimes | Error boundaries |  |
+| 20 | Bounded contexts | Generics: when they help | Forms: controlled vs uncontrolled |  |
+| 21 | Context mapping | net/http server anatomy | Actions and useActionState |  |
+| 22 | Anti-corruption layer | The middleware pattern | Optimistic UI with useOptimistic |  |
+| 23 | Entities, value objects and aggregates | HTTP clients and timeouts | Transitions and concurrent rendering |  |
+| 24 | Domain events | REST API design in Go | Rendering strategies: CSR, SSR, SSG, streaming |  |
+| 25 | Event storming | JSON, DTOs and domain types | React Server Components |  |
+| 26 | CQRS | Validation at the boundaries | The 'use client' boundary |  |
 
-### Week 4
+### Step 4: Connect systems
 
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 22 | Architecture | API design and versioning |  |
-| 23 | Go | Channels and CSP |  |
-| 24 | React | Composition patterns |  |
-| 25 | Architecture | Synchronous vs asynchronous communication |  |
-| 26 | Go | sync primitives and the memory model |  |
-| 27 | React | Context |  |
-| 28 | Review | Week 4 review: service splits and context |  |
+| Day | Architecture | Go | React | |
+|---|---|---|---|---|
+| 27 | Synchronous vs asynchronous communication | database/sql and pgx | Next.js App Router architecture |  |
+| 28 | API design and versioning | Repository pattern in Go | Server functions and caching |  |
+| 29 | API gateway pattern | Transactions across layers | Routing and nested layouts |  |
+| 30 | Backend for Frontend (BFF) | sqlc vs ORM vs raw SQL | Code splitting and lazy loading |  |
+| 31 | Messaging: queues and publish/subscribe | Database migrations in Go | State management landscape |  |
+| 32 | Idempotent consumers | Hexagonal architecture in Go | URL as state |  |
+| 33 | Transactional outbox | Clean Architecture in Go: what to keep | Frontend project structure |  |
+| 34 | Saga pattern | DDD tactical patterns in Go | Layered frontend architecture |  |
+| 35 | Event sourcing | Domain events in Go | Typed API clients from OpenAPI |  |
+| 36 | Service mesh and sidecar | gRPC and Protocol Buffers | BFF from the frontend's side |  |
 
-### Week 5
+### Step 5: Own the data
 
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 29 | Architecture | Message brokers and delivery guarantees |  |
-| 30 | Go | context |  |
-| 31 | React | Re-renders, memoization and the React Compiler |  |
-| 32 | Architecture | Distributed data: outbox, sagas, eventual consistency |  |
-| 33 | Go | Concurrency patterns |  |
-| 34 | React | Server state and data fetching |  |
-| 35 | Review | Week 5 review: messaging |  |
+| Day | Architecture | Go | React | |
+|---|---|---|---|---|
+| 37 | Database per service vs shared database | Messaging clients in Go: NATS and Kafka | TypeScript patterns in React |  |
+| 38 | CAP and PACELC | Implementing the outbox in Go | Discriminated unions for UI states |  |
+| 39 | Consistency models | Idempotent consumers in Go | Design systems |  |
+| 40 | Replication and read replicas | Caching in Go: in-process, Redis, singleflight | Styling architecture |  |
+| 41 | Partitioning and sharding | Retries with backoff and jitter in Go | Accessibility as architecture |  |
+| 42 | Caching patterns | Circuit breakers and rate limiting in Go | Auth in the browser |  |
+| 43 | Schema evolution and zero-downtime migrations | Graceful shutdown | Frontend security: XSS and CSP |  |
+| 44 | Read models and materialized views | Health checks and readiness in Go | Realtime UIs: WebSockets and SSE |  |
 
-### Week 6
+### Step 6: Design for failure and scale
 
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 36 | Architecture | Data modeling and schema evolution |  |
-| 37 | Go | Goroutine lifetimes and leaks |  |
-| 38 | React | Suspense and error boundaries |  |
-| 39 | Architecture | Caching architecture |  |
-| 40 | Go | Generics |  |
-| 41 | React | Forms and Actions |  |
-| 42 | Review | Week 6 review: data |  |
+| Day | Architecture | Go | React | |
+|---|---|---|---|---|
+| 45 | Timeouts, retries and backoff | Structured logging with slog | Offline-first and local-first |  |
+| 46 | Circuit breaker | Metrics and tracing with OpenTelemetry | Error handling and monitoring |  |
+| 47 | Bulkhead | Configuration and secrets in Go | Feature flags in the frontend |  |
+| 48 | Rate limiting and backpressure | Testing philosophy: table-driven tests | Frontend testing strategy |  |
+| 49 | Load balancing and horizontal scaling | Fakes vs mocks | React Testing Library |  |
+| 50 | Observability as architecture | Integration tests with testcontainers | Mock Service Worker |  |
+| 51 | Health checks and self-healing | Testing concurrent code with synctest | End-to-end tests with Playwright |  |
+| 52 | Chaos engineering and resilience testing | Reading pprof profiles | Core Web Vitals |  |
 
-### Week 7
+### Step 7: Secure, deploy and evolve
 
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 43 | Architecture | Resilience patterns |  |
-| 44 | Go | net/http server anatomy |  |
-| 45 | React | Rendering strategies |  |
-| 46 | Architecture | Backpressure, queues and rate limiting |  |
-| 47 | Go | HTTP clients |  |
-| 48 | React | React Server Components |  |
-| 49 | Review | Week 7 review: resilience |  |
+| Day | Architecture | Go | React | |
+|---|---|---|---|---|
+| 53 | Security architecture and zero trust | Benchmarks and performance claims | Bundle analysis |  |
+| 54 | Identity: OAuth 2 and OpenID Connect | Security in Go services | Large lists and virtualization |  |
+| 55 | Multi-tenancy patterns | Authentication middleware in Go | Micro-frontends |  |
+| 56 | Deployment patterns: blue-green and canary | Multi-tenancy in Go services | Monorepos for frontend and backend |  |
+| 57 | Feature flags as architecture | Building and containerizing Go | Build tooling: what Vite does |  |
+| 58 | Strangler fig pattern | Modular monolith in Go | Internationalization and theming |  |
 
-### Week 8
+### Step 8: Lead as an architect
 
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 50 | Architecture | Scalability and statelessness |  |
-| 51 | Go | Service layout and wiring |  |
-| 52 | React | Next.js App Router architecture |  |
-| 53 | Architecture | Observability architecture |  |
-| 54 | Go | Data access in Go |  |
-| 55 | React | Routing and code splitting |  |
-| 56 | Review | Week 8 review: scaling and rendering |  |
+| Day | Architecture | Go | React | |
+|---|---|---|---|---|
+| 59 | Fitness functions and evolutionary architecture | Reading a large Go codebase | Reading a large React codebase |  |
+| 60 | Architecture reviews and leading decisions | Idiomatic Go review checklist | React review checklist |  |
 
-### Week 9
-
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 57 | Architecture | Security architecture |  |
-| 58 | Go | JSON and API boundaries |  |
-| 59 | React | State management landscape |  |
-| 60 | Architecture | Multi-tenancy |  |
-| 61 | Go | Structured logging with slog |  |
-| 62 | React | Project structure |  |
-| 63 | Review | Week 9 review: observability and security |  |
-
-### Week 10
-
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 64 | Architecture | Configuration, secrets and feature flags |  |
-| 65 | Go | Testing philosophy in Go |  |
-| 66 | React | TypeScript in React |  |
-| 67 | Architecture | Deployment architecture |  |
-| 68 | Go | Graceful shutdown and lifecycle |  |
-| 69 | React | Styling and design systems |  |
-| 70 | Review | Week 10 review: tenancy and config |  |
-
-### Week 11
-
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 71 | Architecture | Delivery: CI/CD, canary, blue-green, rollback |  |
-| 72 | Go | Reading performance data |  |
-| 73 | React | Accessibility |  |
-| 74 | Architecture | Frontend–backend architecture |  |
-| 75 | Go | gRPC and Protocol Buffers |  |
-| 76 | React | Auth in the browser |  |
-| 77 | Review | Week 11 review: delivery |  |
-
-### Week 12
-
-| Day | Track | Lesson | |
-|---|---|---|---|
-| 78 | Architecture | IoT and edge architecture |  |
-| 79 | Go | Reading unusual Go: iterators, reflection, codegen |  |
-| 80 | React | Testing strategy |  |
-| 81 | Architecture | Documenting architecture: C4 and ADRs |  |
-| 82 | Go | Idiomatic Go checklist |  |
-| 83 | React | Performance and Core Web Vitals |  |
-| 84 | Review | Week 12 review: the whole picture |  |
+---
+How articles are written: [LESSON_GUIDE.md](LESSON_GUIDE.md)
 

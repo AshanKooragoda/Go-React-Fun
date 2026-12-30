@@ -1,845 +1,1494 @@
 {
-  "startDate": "2026-12-30",
-  "lessons": [
+  "steps": [
+    {
+      "step": 1,
+      "name": "Think like an architect",
+      "why": "Architects make expensive-to-change decisions on purpose, based on trade-offs.",
+      "practice": "Draw a C4 context and container diagram of one system you work on, and write one ADR for a decision it already made."
+    },
+    {
+      "step": 2,
+      "name": "Know the architecture styles",
+      "why": "Every system has a style; knowing them lets you name what you see and pick on purpose.",
+      "practice": "For two systems you know, name their architecture style and list 3 strengths and 3 pains each."
+    },
+    {
+      "step": 3,
+      "name": "Model the domain",
+      "why": "Good boundaries come from the business domain, not from technical layers.",
+      "practice": "Run a mini event-storming on paper for one feature you own and mark the bounded contexts."
+    },
+    {
+      "step": 4,
+      "name": "Connect systems",
+      "why": "Most production pain lives between services, not inside them.",
+      "practice": "Diagram every integration of one of your systems and label each sync or async, and what happens when it fails."
+    },
+    {
+      "step": 5,
+      "name": "Own the data",
+      "why": "Data outlives code. Data decisions are the most expensive to undo.",
+      "practice": "List which service owns each important table in one system; find one place where ownership is unclear."
+    },
+    {
+      "step": 6,
+      "name": "Design for failure and scale",
+      "why": "Everything fails; architects decide how it fails.",
+      "practice": "Write the failure modes of one real request path and how each is handled today."
+    },
+    {
+      "step": 7,
+      "name": "Secure, deploy and evolve",
+      "why": "Architecture keeps changing; safe change is a design goal.",
+      "practice": "Sketch a strangler-fig plan for the part of your system you would most like to replace."
+    },
+    {
+      "step": 8,
+      "name": "Lead as an architect",
+      "why": "An architect's output is good decisions made by the whole team.",
+      "practice": "Run (or shadow) one design review using fitness functions and an ADR."
+    }
+  ],
+  "days": [
     {
       "day": 1,
-      "week": 1,
-      "track": "architecture",
-      "trackIndex": 1,
-      "title": "What software architecture is",
-      "question": "Which decisions in a system are expensive to change, and what quality attributes (latency, availability, cost, changeability) drive them?",
-      "reviewFocus": "Does this change quietly make an expensive-to-change decision?",
-      "path": "architecture/01-what-software-architecture-is.md"
+      "step": 1,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "What software architecture is",
+          "focus": "Which decisions are expensive to change, and which quality attributes drive them?",
+          "path": "architecture/01-what-software-architecture-is.md"
+        },
+        {
+          "track": "go",
+          "title": "How a Go program runs",
+          "focus": "Compiler, static binary and runtime: what happens when a Go service starts.",
+          "path": "go/01-how-a-go-program-runs.md"
+        },
+        {
+          "track": "react",
+          "title": "UI = f(state): render, reconcile, commit",
+          "focus": "What happens between a state change and the screen.",
+          "path": "react/01-ui-f-state-render-reconcile-commit.md"
+        }
+      ]
     },
     {
       "day": 2,
-      "week": 1,
-      "track": "go",
-      "trackIndex": 1,
-      "title": "How a Go program runs",
-      "question": "What do the compiler, the static binary and the runtime each do when a Go service starts?",
-      "reviewFocus": "Heavy work in init() or package-level variables.",
-      "path": "go/01-how-a-go-program-runs.md"
+      "step": 1,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Architecture characteristics (quality attributes)",
+          "focus": "How to identify, define and prioritise -ilities like availability, scalability and changeability.",
+          "path": "architecture/02-architecture-characteristics-quality-attributes.md"
+        },
+        {
+          "track": "go",
+          "title": "Goroutines and the G/M/P scheduler",
+          "focus": "Why goroutines are cheap and what happens when one blocks.",
+          "path": "go/02-goroutines-and-the-g-m-p-scheduler.md"
+        },
+        {
+          "track": "react",
+          "title": "Component trees and one-way data flow",
+          "focus": "Where data comes from and how it flows.",
+          "path": "react/02-component-trees-and-one-way-data-flow.md"
+        }
+      ]
     },
     {
       "day": 3,
-      "week": 1,
-      "track": "react",
-      "trackIndex": 1,
-      "title": "UI = f(state): render, reconcile, commit",
-      "question": "What happens between a state change and pixels on the screen?",
-      "reviewFocus": "Code that mutates state or the DOM directly instead of re-rendering.",
-      "path": "react/01-ui-f-state-render-reconcile-commit.md"
+      "step": 1,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Trade-off analysis",
+          "focus": "How architects compare options when every choice has a downside.",
+          "path": "architecture/03-trade-off-analysis.md"
+        },
+        {
+          "track": "go",
+          "title": "Memory: stack, heap, escape analysis, GC",
+          "focus": "Where values live and what the GC costs a service.",
+          "path": "go/03-memory-stack-heap-escape-analysis-gc.md"
+        },
+        {
+          "track": "react",
+          "title": "What JSX really is",
+          "focus": "Elements, components and what JSX compiles to.",
+          "path": "react/03-what-jsx-really-is.md"
+        }
+      ]
     },
     {
       "day": 4,
-      "week": 1,
-      "track": "architecture",
-      "trackIndex": 2,
-      "title": "Coupling and cohesion",
-      "question": "What makes two modules coupled, and why does high cohesion make change cheaper?",
-      "reviewFocus": "One feature that touches many unrelated packages is a coupling smell.",
-      "path": "architecture/02-coupling-and-cohesion.md"
+      "step": 1,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Coupling and cohesion at system level",
+          "focus": "Afferent/efferent coupling, connascence, and why boundaries matter more than code style.",
+          "path": "architecture/04-coupling-and-cohesion-at-system-level.md"
+        },
+        {
+          "track": "go",
+          "title": "Interfaces: implicit satisfaction",
+          "focus": "How Go interfaces work and the nil-interface trap.",
+          "path": "go/04-interfaces-implicit-satisfaction.md"
+        },
+        {
+          "track": "react",
+          "title": "Kinds of state",
+          "focus": "Local, lifted, global, server and URL state.",
+          "path": "react/04-kinds-of-state.md"
+        }
+      ]
     },
     {
       "day": 5,
-      "week": 1,
-      "track": "go",
-      "trackIndex": 2,
-      "title": "Goroutines and the G/M/P scheduler",
-      "question": "Why are goroutines cheap, and what happens when one blocks on I/O?",
-      "reviewFocus": "Goroutines started with no owner or way to stop them.",
-      "path": "go/02-goroutines-and-the-g-m-p-scheduler.md"
+      "step": 1,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Modularity and boundaries",
+          "focus": "How to find module boundaries and measure whether they hold.",
+          "path": "architecture/05-modularity-and-boundaries.md"
+        },
+        {
+          "track": "go",
+          "title": "Small, consumer-defined interfaces",
+          "focus": "Why Go interfaces belong to the code that uses them.",
+          "path": "go/05-small-consumer-defined-interfaces.md"
+        },
+        {
+          "track": "react",
+          "title": "Keys and identity",
+          "focus": "How React matches elements and resets state.",
+          "path": "react/05-keys-and-identity.md"
+        }
+      ]
     },
     {
       "day": 6,
-      "week": 1,
-      "track": "react",
-      "trackIndex": 2,
-      "title": "Component trees and one-way data flow",
-      "question": "Where does each piece of data come from, and how does it flow down?",
-      "reviewFocus": "Props drilled through many layers that don't use them.",
-      "path": "react/02-component-trees-and-one-way-data-flow.md"
+      "step": 1,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "SOLID at architecture scale",
+          "focus": "What single responsibility and dependency inversion mean for components and services.",
+          "path": "architecture/06-solid-at-architecture-scale.md"
+        },
+        {
+          "track": "go",
+          "title": "Composition and embedding",
+          "focus": "Go's alternative to inheritance.",
+          "path": "go/06-composition-and-embedding.md"
+        },
+        {
+          "track": "react",
+          "title": "Effects: synchronizing with the outside world",
+          "focus": "And when you don't need one.",
+          "path": "react/06-effects-synchronizing-with-the-outside-world.md"
+        }
+      ]
     },
     {
       "day": 7,
-      "week": 1,
-      "track": "review",
-      "trackIndex": 1,
-      "title": "Week 1 review: foundations",
-      "question": "Ask AI for a small Go service plus a React page. Review it for layering, goroutine lifetimes and where state lives.",
-      "reviewFocus": "",
-      "path": "reviews/week-01.md"
+      "step": 1,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "C4 model: describing architecture",
+          "focus": "Context, container, component and code diagrams, and who each is for.",
+          "path": "architecture/07-c4-model-describing-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "Error handling and wrapping",
+          "focus": "%w, errors.Is/As, sentinel vs typed errors.",
+          "path": "go/07-error-handling-and-wrapping.md"
+        },
+        {
+          "track": "react",
+          "title": "Rules of hooks and custom hooks",
+          "focus": "Why the rules exist and how hooks share logic.",
+          "path": "react/07-rules-of-hooks-and-custom-hooks.md"
+        }
+      ]
     },
     {
       "day": 8,
-      "week": 2,
-      "track": "architecture",
-      "trackIndex": 3,
-      "title": "Layered architecture",
-      "question": "What does each layer (transport, service, data) own, and what may it depend on?",
-      "reviewFocus": "Handlers that call the database directly, skipping the service layer.",
-      "path": "architecture/03-layered-architecture.md"
+      "step": 1,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Architecture Decision Records",
+          "focus": "Writing down the why: context, decision, consequences.",
+          "path": "architecture/08-architecture-decision-records.md"
+        },
+        {
+          "track": "go",
+          "title": "Error design across layers",
+          "focus": "How errors change shape from repository to HTTP response.",
+          "path": "go/08-error-design-across-layers.md"
+        },
+        {
+          "track": "react",
+          "title": "Refs and escape hatches",
+          "focus": "When to step outside React's model.",
+          "path": "react/08-refs-and-escape-hatches.md"
+        }
+      ]
     },
     {
       "day": 9,
-      "week": 2,
-      "track": "go",
-      "trackIndex": 3,
-      "title": "Memory: stack, heap, escape analysis, GC",
-      "question": "When does a value escape to the heap, and what does the GC cost a service?",
-      "reviewFocus": "Needless pointers and allocations in hot paths.",
-      "path": "go/03-memory-stack-heap-escape-analysis-gc.md"
+      "step": 2,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Layered architecture",
+          "focus": "Presentation, business, persistence: open vs closed layers and the sinkhole anti-pattern.",
+          "path": "architecture/09-layered-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "Packages: boundaries and naming",
+          "focus": "What a good Go package is, and why util is a smell.",
+          "path": "go/09-packages-boundaries-and-naming.md"
+        },
+        {
+          "track": "react",
+          "title": "Composition over configuration",
+          "focus": "children and slots vs boolean props.",
+          "path": "react/09-composition-over-configuration.md"
+        }
+      ]
     },
     {
       "day": 10,
-      "week": 2,
-      "track": "react",
-      "trackIndex": 3,
-      "title": "Kinds of state",
-      "question": "Local, lifted, global, server and URL state: which is which?",
-      "reviewFocus": "Server data copied into local state; filters that should live in the URL.",
-      "path": "react/03-kinds-of-state.md"
+      "step": 2,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Modular monolith",
+          "focus": "One deployable, strong internal boundaries. Why it is often the right start.",
+          "path": "architecture/10-modular-monolith.md"
+        },
+        {
+          "track": "go",
+          "title": "Modules, versioning and internal/",
+          "focus": "Module boundaries, semantic import versioning, hiding packages.",
+          "path": "go/10-modules-versioning-and-internal.md"
+        },
+        {
+          "track": "react",
+          "title": "Compound components",
+          "focus": "Components that share implicit state.",
+          "path": "react/10-compound-components.md"
+        }
+      ]
     },
     {
       "day": 11,
-      "week": 2,
-      "track": "architecture",
-      "trackIndex": 4,
-      "title": "Hexagonal architecture (ports and adapters)",
-      "question": "Why does the domain sit in the middle with no dependencies on infrastructure?",
-      "reviewFocus": "Domain packages importing SQL, HTTP or vendor SDK packages.",
-      "path": "architecture/04-hexagonal-architecture-ports-and-adapters.md"
+      "step": 2,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Hexagonal architecture (ports and adapters)",
+          "focus": "Keeping the domain free of infrastructure.",
+          "path": "architecture/11-hexagonal-architecture-ports-and-adapters.md"
+        },
+        {
+          "track": "go",
+          "title": "Project layout",
+          "focus": "cmd/, internal/ and what the community layout gets wrong.",
+          "path": "go/11-project-layout.md"
+        },
+        {
+          "track": "react",
+          "title": "Headless components",
+          "focus": "Separating behaviour from presentation.",
+          "path": "react/11-headless-components.md"
+        }
+      ]
     },
     {
       "day": 12,
-      "week": 2,
-      "track": "go",
-      "trackIndex": 4,
-      "title": "Interfaces",
-      "question": "Implicit satisfaction, consumer-defined interfaces, and the nil-interface trap.",
-      "reviewFocus": "Big interfaces defined next to their implementation; returning a typed nil as error.",
-      "path": "go/04-interfaces.md"
+      "step": 2,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Clean and Onion architecture",
+          "focus": "Dependency rule, use cases, and when the layers become ceremony.",
+          "path": "architecture/12-clean-and-onion-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "Dependency injection and wiring in main",
+          "focus": "Constructor injection without frameworks.",
+          "path": "go/12-dependency-injection-and-wiring-in-main.md"
+        },
+        {
+          "track": "react",
+          "title": "Context",
+          "focus": "What it is for and what it costs.",
+          "path": "react/12-context.md"
+        }
+      ]
     },
     {
       "day": 13,
-      "week": 2,
-      "track": "react",
-      "trackIndex": 4,
-      "title": "Keys and identity",
-      "question": "How React uses keys to match elements, and how keys reset state.",
-      "reviewFocus": "Index keys on lists that reorder or filter.",
-      "path": "react/04-keys-and-identity.md"
+      "step": 2,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Microkernel (plug-in) architecture",
+          "focus": "A core system with plug-ins: where it fits and where it breaks.",
+          "path": "architecture/13-microkernel-plug-in-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "Functional options and configuration",
+          "focus": "Designing constructors that stay compatible.",
+          "path": "go/13-functional-options-and-configuration.md"
+        },
+        {
+          "track": "react",
+          "title": "Reducers and state machines",
+          "focus": "Modelling complex UI state explicitly.",
+          "path": "react/13-reducers-and-state-machines.md"
+        }
+      ]
     },
     {
       "day": 14,
-      "week": 2,
-      "track": "review",
-      "trackIndex": 2,
-      "title": "Week 2 review: boundaries",
-      "question": "Review a real PR from your team. Comment only on boundaries, interfaces, errors and data flow.",
-      "reviewFocus": "",
-      "path": "reviews/week-02.md"
+      "step": 2,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Pipeline (pipes and filters) architecture",
+          "focus": "Composing processing steps; streams and ETL.",
+          "path": "architecture/14-pipeline-pipes-and-filters-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "Channels and CSP",
+          "focus": "When channels fit and when a mutex is simpler.",
+          "path": "go/14-channels-and-csp.md"
+        },
+        {
+          "track": "react",
+          "title": "Re-renders and memoization",
+          "focus": "Why components re-render and when memo matters.",
+          "path": "react/14-re-renders-and-memoization.md"
+        }
+      ]
     },
     {
       "day": 15,
-      "week": 3,
-      "track": "architecture",
-      "trackIndex": 5,
-      "title": "Domain-Driven Design essentials",
-      "question": "What are bounded contexts, entities, value objects and aggregates, and why do they matter for boundaries?",
-      "reviewFocus": "Anemic models with all logic in services; one model shared across contexts.",
-      "path": "architecture/05-domain-driven-design-essentials.md"
+      "step": 2,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Service-based architecture",
+          "focus": "A few coarse services sharing a database: the pragmatic middle ground.",
+          "path": "architecture/15-service-based-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "Mutexes, atomics and the memory model",
+          "focus": "What a data race really is.",
+          "path": "go/15-mutexes-atomics-and-the-memory-model.md"
+        },
+        {
+          "track": "react",
+          "title": "The React Compiler",
+          "focus": "What it automates and what it can't.",
+          "path": "react/15-the-react-compiler.md"
+        }
+      ]
     },
     {
       "day": 16,
-      "week": 3,
-      "track": "go",
-      "trackIndex": 5,
-      "title": "Error handling",
-      "question": "Wrapping with %w, errors.Is/As, sentinel vs typed errors, and how errors change shape across layers.",
-      "reviewFocus": "Ignored errors, lost context, string-matching on error messages.",
-      "path": "go/05-error-handling.md"
+      "step": 2,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Microservices architecture",
+          "focus": "Independent deployability, data ownership, and the real costs.",
+          "path": "architecture/16-microservices-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "context",
+          "focus": "Cancellation, deadlines and request scope.",
+          "path": "go/16-context.md"
+        },
+        {
+          "track": "react",
+          "title": "Server state vs client state",
+          "focus": "Why server data is a cache.",
+          "path": "react/16-server-state-vs-client-state.md"
+        }
+      ]
     },
     {
       "day": 17,
-      "week": 3,
-      "track": "react",
-      "trackIndex": 5,
-      "title": "Effects",
-      "question": "Effects synchronize with the outside world. When don't you need one?",
-      "reviewFocus": "useEffect for derived data or to respond to events.",
-      "path": "react/05-effects.md"
+      "step": 2,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Event-driven architecture",
+          "focus": "Broker vs mediator topologies, and what changes when everything is async.",
+          "path": "architecture/17-event-driven-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "Worker pools and pipelines",
+          "focus": "Bounded concurrency patterns.",
+          "path": "go/17-worker-pools-and-pipelines.md"
+        },
+        {
+          "track": "react",
+          "title": "TanStack Query caching model",
+          "focus": "Query keys, staleness, invalidation.",
+          "path": "react/17-tanstack-query-caching-model.md"
+        }
+      ]
     },
     {
       "day": 18,
-      "week": 3,
-      "track": "architecture",
-      "trackIndex": 6,
-      "title": "Modular monolith vs microservices",
-      "question": "What do you gain and lose by splitting into services? What signals justify a split?",
-      "reviewFocus": "A new service where a module inside an existing one would do.",
-      "path": "architecture/06-modular-monolith-vs-microservices.md"
+      "step": 2,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Space-based and serverless architectures",
+          "focus": "Extreme scale and pay-per-use: what they trade away.",
+          "path": "architecture/18-space-based-and-serverless-architectures.md"
+        },
+        {
+          "track": "go",
+          "title": "errgroup and structured concurrency",
+          "focus": "Goroutines with an owner and an exit.",
+          "path": "go/18-errgroup-and-structured-concurrency.md"
+        },
+        {
+          "track": "react",
+          "title": "Suspense",
+          "focus": "Declarative loading states.",
+          "path": "react/18-suspense.md"
+        }
+      ]
     },
     {
       "day": 19,
-      "week": 3,
-      "track": "go",
-      "trackIndex": 6,
-      "title": "Packages and modules",
-      "question": "What makes a good package boundary? Why no import cycles? What is internal/ for?",
-      "reviewFocus": "Packages named util/common; exported names that should be internal.",
-      "path": "go/06-packages-and-modules.md"
+      "step": 3,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Domain-Driven Design: why it exists",
+          "focus": "Complex domains, ubiquitous language, and strategic vs tactical design.",
+          "path": "architecture/19-domain-driven-design-why-it-exists.md"
+        },
+        {
+          "track": "go",
+          "title": "Goroutine leaks and lifetimes",
+          "focus": "How leaks happen and how to spot them in review.",
+          "path": "go/19-goroutine-leaks-and-lifetimes.md"
+        },
+        {
+          "track": "react",
+          "title": "Error boundaries",
+          "focus": "Containing failure in the UI.",
+          "path": "react/19-error-boundaries.md"
+        }
+      ]
     },
     {
       "day": 20,
-      "week": 3,
-      "track": "react",
-      "trackIndex": 6,
-      "title": "Hooks and custom hooks",
-      "question": "Why the rules of hooks exist, and how custom hooks share logic.",
-      "reviewFocus": "Hooks called conditionally; custom hooks that hide too much.",
-      "path": "react/06-hooks-and-custom-hooks.md"
+      "step": 3,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Bounded contexts",
+          "focus": "Why one model can't serve the whole company, and how to draw the lines.",
+          "path": "architecture/20-bounded-contexts.md"
+        },
+        {
+          "track": "go",
+          "title": "Generics: when they help",
+          "focus": "Type parameters vs interfaces vs plain code.",
+          "path": "go/20-generics-when-they-help.md"
+        },
+        {
+          "track": "react",
+          "title": "Forms: controlled vs uncontrolled",
+          "focus": "Trade-offs in form design.",
+          "path": "react/20-forms-controlled-vs-uncontrolled.md"
+        }
+      ]
     },
     {
       "day": 21,
-      "week": 3,
-      "track": "review",
-      "trackIndex": 3,
-      "title": "Week 3 review: domain and concurrency",
-      "question": "Ask AI for one feature in layered and in hexagonal style. Which would you approve, and why?",
-      "reviewFocus": "",
-      "path": "reviews/week-03.md"
+      "step": 3,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Context mapping",
+          "focus": "Partnership, customer/supplier, conformist, shared kernel, open host service.",
+          "path": "architecture/21-context-mapping.md"
+        },
+        {
+          "track": "go",
+          "title": "net/http server anatomy",
+          "focus": "Listener, ServeMux patterns, handlers, server timeouts.",
+          "path": "go/21-net-http-server-anatomy.md"
+        },
+        {
+          "track": "react",
+          "title": "Actions and useActionState",
+          "focus": "React 19's model for mutations.",
+          "path": "react/21-actions-and-useactionstate.md"
+        }
+      ]
     },
     {
       "day": 22,
-      "week": 4,
-      "track": "architecture",
-      "trackIndex": 7,
-      "title": "API design and versioning",
-      "question": "What makes an API easy to evolve: resources, idempotency keys, pagination, versioning?",
-      "reviewFocus": "Breaking response changes, non-idempotent POSTs that clients retry.",
-      "path": "architecture/07-api-design-and-versioning.md"
+      "step": 3,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Anti-corruption layer",
+          "focus": "Protecting your model from someone else's.",
+          "path": "architecture/22-anti-corruption-layer.md"
+        },
+        {
+          "track": "go",
+          "title": "The middleware pattern",
+          "focus": "Decorating handlers for cross-cutting concerns.",
+          "path": "go/22-the-middleware-pattern.md"
+        },
+        {
+          "track": "react",
+          "title": "Optimistic UI with useOptimistic",
+          "focus": "Showing success before the server answers.",
+          "path": "react/22-optimistic-ui-with-useoptimistic.md"
+        }
+      ]
     },
     {
       "day": 23,
-      "week": 4,
-      "track": "go",
-      "trackIndex": 7,
-      "title": "Channels and CSP",
-      "question": "When is a channel the right tool and when is a mutex simpler?",
-      "reviewFocus": "Channels used as locks; who closes the channel is unclear.",
-      "path": "go/07-channels-and-csp.md"
+      "step": 3,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Entities, value objects and aggregates",
+          "focus": "Consistency boundaries and aggregate design rules.",
+          "path": "architecture/23-entities-value-objects-and-aggregates.md"
+        },
+        {
+          "track": "go",
+          "title": "HTTP clients and timeouts",
+          "focus": "Transport, pooling, and why the default client is risky.",
+          "path": "go/23-http-clients-and-timeouts.md"
+        },
+        {
+          "track": "react",
+          "title": "Transitions and concurrent rendering",
+          "focus": "useTransition and useDeferredValue.",
+          "path": "react/23-transitions-and-concurrent-rendering.md"
+        }
+      ]
     },
     {
       "day": 24,
-      "week": 4,
-      "track": "react",
-      "trackIndex": 7,
-      "title": "Composition patterns",
-      "question": "Children, slots, compound and headless components vs boolean props.",
-      "reviewFocus": "Components with many boolean props controlling layout.",
-      "path": "react/07-composition-patterns.md"
+      "step": 3,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Domain events",
+          "focus": "Capturing facts that happened and using them to decouple.",
+          "path": "architecture/24-domain-events.md"
+        },
+        {
+          "track": "go",
+          "title": "REST API design in Go",
+          "focus": "Routing, status codes, versioning in a Go service.",
+          "path": "go/24-rest-api-design-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Rendering strategies: CSR, SSR, SSG, streaming",
+          "focus": "Trade-offs for speed, SEO and cost.",
+          "path": "react/24-rendering-strategies-csr-ssr-ssg-streaming.md"
+        }
+      ]
     },
     {
       "day": 25,
-      "week": 4,
-      "track": "architecture",
-      "trackIndex": 8,
-      "title": "Synchronous vs asynchronous communication",
-      "question": "When should services call each other (REST/gRPC) and when should they publish events?",
-      "reviewFocus": "Long synchronous call chains where one slow service takes all of them down.",
-      "path": "architecture/08-synchronous-vs-asynchronous-communication.md"
+      "step": 3,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Event storming",
+          "focus": "A workshop technique to discover the domain and its boundaries.",
+          "path": "architecture/25-event-storming.md"
+        },
+        {
+          "track": "go",
+          "title": "JSON, DTOs and domain types",
+          "focus": "Keeping API shapes separate from the domain.",
+          "path": "go/25-json-dtos-and-domain-types.md"
+        },
+        {
+          "track": "react",
+          "title": "React Server Components",
+          "focus": "What runs where and what ships to the browser.",
+          "path": "react/25-react-server-components.md"
+        }
+      ]
     },
     {
       "day": 26,
-      "week": 4,
-      "track": "go",
-      "trackIndex": 8,
-      "title": "sync primitives and the memory model",
-      "question": "Mutex, RWMutex, Once, atomic, and what a data race really is.",
-      "reviewFocus": "Shared maps or slices written from several goroutines without a lock.",
-      "path": "go/08-sync-primitives-and-the-memory-model.md"
+      "step": 3,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "CQRS",
+          "focus": "Separating writes from reads: when it helps and when it is overkill.",
+          "path": "architecture/26-cqrs.md"
+        },
+        {
+          "track": "go",
+          "title": "Validation at the boundaries",
+          "focus": "Where input is checked and trusted.",
+          "path": "go/26-validation-at-the-boundaries.md"
+        },
+        {
+          "track": "react",
+          "title": "The 'use client' boundary",
+          "focus": "Serialization and component placement.",
+          "path": "react/26-the-use-client-boundary.md"
+        }
+      ]
     },
     {
       "day": 27,
-      "week": 4,
-      "track": "react",
-      "trackIndex": 8,
-      "title": "Context",
-      "question": "What context is for, and what it costs in re-renders.",
-      "reviewFocus": "One giant context holding unrelated values.",
-      "path": "react/08-context.md"
+      "step": 4,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Synchronous vs asynchronous communication",
+          "focus": "Availability multiplies across sync calls; async adds eventual consistency.",
+          "path": "architecture/27-synchronous-vs-asynchronous-communication.md"
+        },
+        {
+          "track": "go",
+          "title": "database/sql and pgx",
+          "focus": "Pools, prepared statements, context-aware queries.",
+          "path": "go/27-database-sql-and-pgx.md"
+        },
+        {
+          "track": "react",
+          "title": "Next.js App Router architecture",
+          "focus": "Layouts, nested routes, loading and error files.",
+          "path": "react/27-next-js-app-router-architecture.md"
+        }
+      ]
     },
     {
       "day": 28,
-      "week": 4,
-      "track": "review",
-      "trackIndex": 4,
-      "title": "Week 4 review: service splits and context",
-      "question": "Review AI-written code that calls another service. Check timeouts, context use and whether a split is justified.",
-      "reviewFocus": "",
-      "path": "reviews/week-04.md"
+      "step": 4,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "API design and versioning",
+          "focus": "Resource design, idempotency keys, pagination, compatibility rules.",
+          "path": "architecture/28-api-design-and-versioning.md"
+        },
+        {
+          "track": "go",
+          "title": "Repository pattern in Go",
+          "focus": "Abstracting persistence without over-abstracting.",
+          "path": "go/28-repository-pattern-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Server functions and caching",
+          "focus": "Mutations and revalidation on the server.",
+          "path": "react/28-server-functions-and-caching.md"
+        }
+      ]
     },
     {
       "day": 29,
-      "week": 5,
-      "track": "architecture",
-      "trackIndex": 9,
-      "title": "Message brokers and delivery guarantees",
-      "question": "At-least-once vs exactly-once, partitions and ordering. Why must consumers be idempotent?",
-      "reviewFocus": "Consumers that break or double-apply on redelivery.",
-      "path": "architecture/09-message-brokers-and-delivery-guarantees.md"
+      "step": 4,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "API gateway pattern",
+          "focus": "One front door: routing, auth, rate limiting, and the risk of a smart gateway.",
+          "path": "architecture/29-api-gateway-pattern.md"
+        },
+        {
+          "track": "go",
+          "title": "Transactions across layers",
+          "focus": "Unit of work without leaking SQL into services.",
+          "path": "go/29-transactions-across-layers.md"
+        },
+        {
+          "track": "react",
+          "title": "Routing and nested layouts",
+          "focus": "Route trees as architecture.",
+          "path": "react/29-routing-and-nested-layouts.md"
+        }
+      ]
     },
     {
       "day": 30,
-      "week": 5,
-      "track": "go",
-      "trackIndex": 9,
-      "title": "context",
-      "question": "How cancellation and deadlines flow through a request, and what context values are for.",
-      "reviewFocus": "context.Background() deep in a call chain; context stored in structs.",
-      "path": "go/09-context.md"
+      "step": 4,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Backend for Frontend (BFF)",
+          "focus": "An API per client experience.",
+          "path": "architecture/30-backend-for-frontend-bff.md"
+        },
+        {
+          "track": "go",
+          "title": "sqlc vs ORM vs raw SQL",
+          "focus": "Trade-offs in Go data access.",
+          "path": "go/30-sqlc-vs-orm-vs-raw-sql.md"
+        },
+        {
+          "track": "react",
+          "title": "Code splitting and lazy loading",
+          "focus": "What the user downloads, and when.",
+          "path": "react/30-code-splitting-and-lazy-loading.md"
+        }
+      ]
     },
     {
       "day": 31,
-      "week": 5,
-      "track": "react",
-      "trackIndex": 9,
-      "title": "Re-renders, memoization and the React Compiler",
-      "question": "Why components re-render and what memo/useMemo/useCallback and the Compiler change.",
-      "reviewFocus": "Memoization everywhere with no measured problem.",
-      "path": "react/09-re-renders-memoization-and-the-react-compiler.md"
+      "step": 4,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Messaging: queues and publish/subscribe",
+          "focus": "Point-to-point vs pub/sub, delivery guarantees, ordering.",
+          "path": "architecture/31-messaging-queues-and-publish-subscribe.md"
+        },
+        {
+          "track": "go",
+          "title": "Database migrations in Go",
+          "focus": "goose, atlas, migrate and zero-downtime practice.",
+          "path": "go/31-database-migrations-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "State management landscape",
+          "focus": "Redux, Zustand, Jotai, signals, or nothing.",
+          "path": "react/31-state-management-landscape.md"
+        }
+      ]
     },
     {
       "day": 32,
-      "week": 5,
-      "track": "architecture",
-      "trackIndex": 10,
-      "title": "Distributed data: outbox, sagas, eventual consistency",
-      "question": "How do you keep data consistent across services without distributed transactions?",
-      "reviewFocus": "Writing to the DB and publishing an event as two separate steps with no outbox.",
-      "path": "architecture/10-distributed-data-outbox-sagas-eventual-consistency.md"
+      "step": 4,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Idempotent consumers",
+          "focus": "Designing for at-least-once delivery.",
+          "path": "architecture/32-idempotent-consumers.md"
+        },
+        {
+          "track": "go",
+          "title": "Hexagonal architecture in Go",
+          "focus": "Ports as interfaces, adapters as packages.",
+          "path": "go/32-hexagonal-architecture-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "URL as state",
+          "focus": "Search params as the source of truth.",
+          "path": "react/32-url-as-state.md"
+        }
+      ]
     },
     {
       "day": 33,
-      "week": 5,
-      "track": "go",
-      "trackIndex": 10,
-      "title": "Concurrency patterns",
-      "question": "Worker pools, fan-out/fan-in, pipelines and errgroup.",
-      "reviewFocus": "Unbounded parallelism; errors from goroutines silently dropped.",
-      "path": "go/10-concurrency-patterns.md"
+      "step": 4,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Transactional outbox",
+          "focus": "Reliable publishing without distributed transactions.",
+          "path": "architecture/33-transactional-outbox.md"
+        },
+        {
+          "track": "go",
+          "title": "Clean Architecture in Go: what to keep",
+          "focus": "Avoiding Java-style layering in Go.",
+          "path": "go/33-clean-architecture-in-go-what-to-keep.md"
+        },
+        {
+          "track": "react",
+          "title": "Frontend project structure",
+          "focus": "Feature-based folders and colocation.",
+          "path": "react/33-frontend-project-structure.md"
+        }
+      ]
     },
     {
       "day": 34,
-      "week": 5,
-      "track": "react",
-      "trackIndex": 10,
-      "title": "Server state and data fetching",
-      "question": "Why server data is a cache (TanStack Query), with stale-while-revalidate and invalidation.",
-      "reviewFocus": "Fetching in useEffect with no loading, error or race handling.",
-      "path": "react/10-server-state-and-data-fetching.md"
+      "step": 4,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Saga pattern",
+          "focus": "Orchestration vs choreography for long-running business transactions.",
+          "path": "architecture/34-saga-pattern.md"
+        },
+        {
+          "track": "go",
+          "title": "DDD tactical patterns in Go",
+          "focus": "Aggregates and value objects with Go types.",
+          "path": "go/34-ddd-tactical-patterns-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Layered frontend architecture",
+          "focus": "UI, application logic and data access layers in React.",
+          "path": "react/34-layered-frontend-architecture.md"
+        }
+      ]
     },
     {
       "day": 35,
-      "week": 5,
-      "track": "review",
-      "trackIndex": 5,
-      "title": "Week 5 review: messaging",
-      "question": "Review an AI-written event consumer. Is it idempotent? What happens on redelivery or a crash mid-way?",
-      "reviewFocus": "",
-      "path": "reviews/week-05.md"
+      "step": 4,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Event sourcing",
+          "focus": "Storing events as the source of truth: power and cost.",
+          "path": "architecture/35-event-sourcing.md"
+        },
+        {
+          "track": "go",
+          "title": "Domain events in Go",
+          "focus": "Raising and dispatching events inside a service.",
+          "path": "go/35-domain-events-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Typed API clients from OpenAPI",
+          "focus": "One contract between Go and React.",
+          "path": "react/35-typed-api-clients-from-openapi.md"
+        }
+      ]
     },
     {
       "day": 36,
-      "week": 6,
-      "track": "architecture",
-      "trackIndex": 11,
-      "title": "Data modeling and schema evolution",
-      "question": "How do expand/contract migrations allow zero-downtime changes?",
-      "reviewFocus": "Migrations that lock large tables or break the previous app version.",
-      "path": "architecture/11-data-modeling-and-schema-evolution.md"
+      "step": 4,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Service mesh and sidecar",
+          "focus": "Moving cross-cutting concerns out of the service.",
+          "path": "architecture/36-service-mesh-and-sidecar.md"
+        },
+        {
+          "track": "go",
+          "title": "gRPC and Protocol Buffers",
+          "focus": "Contracts, streaming, deadlines, compatibility.",
+          "path": "go/36-grpc-and-protocol-buffers.md"
+        },
+        {
+          "track": "react",
+          "title": "BFF from the frontend's side",
+          "focus": "What a client-specific API changes for React.",
+          "path": "react/36-bff-from-the-frontend-s-side.md"
+        }
+      ]
     },
     {
       "day": 37,
-      "week": 6,
-      "track": "go",
-      "trackIndex": 11,
-      "title": "Goroutine lifetimes and leaks",
-      "question": "How do goroutines leak, and how does every goroutine get a clear exit?",
-      "reviewFocus": "Goroutines blocked forever on a channel nobody reads.",
-      "path": "go/11-goroutine-lifetimes-and-leaks.md"
+      "step": 5,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Database per service vs shared database",
+          "focus": "Ownership, coupling and the reporting problem.",
+          "path": "architecture/37-database-per-service-vs-shared-database.md"
+        },
+        {
+          "track": "go",
+          "title": "Messaging clients in Go: NATS and Kafka",
+          "focus": "Consumers, acks, partitions and offsets.",
+          "path": "go/37-messaging-clients-in-go-nats-and-kafka.md"
+        },
+        {
+          "track": "react",
+          "title": "TypeScript patterns in React",
+          "focus": "Typing props, children, events and generics.",
+          "path": "react/37-typescript-patterns-in-react.md"
+        }
+      ]
     },
     {
       "day": 38,
-      "week": 6,
-      "track": "react",
-      "trackIndex": 11,
-      "title": "Suspense and error boundaries",
-      "question": "How loading and error states are designed as part of the layout.",
-      "reviewFocus": "One spinner for the whole page; no error boundary at all.",
-      "path": "react/11-suspense-and-error-boundaries.md"
+      "step": 5,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "CAP and PACELC",
+          "focus": "What consistency vs availability really means in practice.",
+          "path": "architecture/38-cap-and-pacelc.md"
+        },
+        {
+          "track": "go",
+          "title": "Implementing the outbox in Go",
+          "focus": "Transaction plus relay worker.",
+          "path": "go/38-implementing-the-outbox-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Discriminated unions for UI states",
+          "focus": "Making impossible states impossible.",
+          "path": "react/38-discriminated-unions-for-ui-states.md"
+        }
+      ]
     },
     {
       "day": 39,
-      "week": 6,
-      "track": "architecture",
-      "trackIndex": 12,
-      "title": "Caching architecture",
-      "question": "Cache-aside, write-through, TTLs and stampedes. Where can a cache serve wrong data?",
-      "reviewFocus": "A cache with no invalidation story or TTL reasoning.",
-      "path": "architecture/12-caching-architecture.md"
+      "step": 5,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Consistency models",
+          "focus": "Strong, eventual, read-your-writes, and what users notice.",
+          "path": "architecture/39-consistency-models.md"
+        },
+        {
+          "track": "go",
+          "title": "Idempotent consumers in Go",
+          "focus": "Dedup keys and safe retries.",
+          "path": "go/39-idempotent-consumers-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Design systems",
+          "focus": "Tokens, primitives and component layers.",
+          "path": "react/39-design-systems.md"
+        }
+      ]
     },
     {
       "day": 40,
-      "week": 6,
-      "track": "go",
-      "trackIndex": 12,
-      "title": "Generics",
-      "question": "What problems do type parameters solve, and when is an interface or plain code clearer?",
-      "reviewFocus": "Generic abstractions with only one concrete use.",
-      "path": "go/12-generics.md"
+      "step": 5,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Replication and read replicas",
+          "focus": "Scaling reads and the lag you inherit.",
+          "path": "architecture/40-replication-and-read-replicas.md"
+        },
+        {
+          "track": "go",
+          "title": "Caching in Go: in-process, Redis, singleflight",
+          "focus": "Patterns and pitfalls.",
+          "path": "go/40-caching-in-go-in-process-redis-singleflight.md"
+        },
+        {
+          "track": "react",
+          "title": "Styling architecture",
+          "focus": "Tailwind, CSS modules, CSS-in-JS trade-offs.",
+          "path": "react/40-styling-architecture.md"
+        }
+      ]
     },
     {
       "day": 41,
-      "week": 6,
-      "track": "react",
-      "trackIndex": 12,
-      "title": "Forms and Actions",
-      "question": "Controlled vs uncontrolled, useActionState, useFormStatus and useOptimistic.",
-      "reviewFocus": "Validation only on the client; optimistic UI with no rollback.",
-      "path": "react/12-forms-and-actions.md"
+      "step": 5,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Partitioning and sharding",
+          "focus": "Choosing a shard key and living with it.",
+          "path": "architecture/41-partitioning-and-sharding.md"
+        },
+        {
+          "track": "go",
+          "title": "Retries with backoff and jitter in Go",
+          "focus": "Doing it without causing storms.",
+          "path": "go/41-retries-with-backoff-and-jitter-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Accessibility as architecture",
+          "focus": "Semantics, focus and ARIA patterns.",
+          "path": "react/41-accessibility-as-architecture.md"
+        }
+      ]
     },
     {
       "day": 42,
-      "week": 6,
-      "track": "review",
-      "trackIndex": 6,
-      "title": "Week 6 review: data",
-      "question": "Review AI-written repository and migration code. Check transactions, N+1 queries and unsafe migrations.",
-      "reviewFocus": "",
-      "path": "reviews/week-06.md"
+      "step": 5,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Caching patterns",
+          "focus": "Cache-aside, read/write-through, write-behind, invalidation and stampedes.",
+          "path": "architecture/42-caching-patterns.md"
+        },
+        {
+          "track": "go",
+          "title": "Circuit breakers and rate limiting in Go",
+          "focus": "x/time/rate and breaker libraries.",
+          "path": "go/42-circuit-breakers-and-rate-limiting-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Auth in the browser",
+          "focus": "Cookies vs tokens, OAuth PKCE, CSRF.",
+          "path": "react/42-auth-in-the-browser.md"
+        }
+      ]
     },
     {
       "day": 43,
-      "week": 7,
-      "track": "architecture",
-      "trackIndex": 13,
-      "title": "Resilience patterns",
-      "question": "How do timeouts, retries with backoff, circuit breakers and bulkheads stop failures from spreading?",
-      "reviewFocus": "Outbound calls with no timeout; retries with no backoff or limit.",
-      "path": "architecture/13-resilience-patterns.md"
+      "step": 5,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Schema evolution and zero-downtime migrations",
+          "focus": "Expand and contract.",
+          "path": "architecture/43-schema-evolution-and-zero-downtime-migrations.md"
+        },
+        {
+          "track": "go",
+          "title": "Graceful shutdown",
+          "focus": "signal.NotifyContext and ordered draining.",
+          "path": "go/43-graceful-shutdown.md"
+        },
+        {
+          "track": "react",
+          "title": "Frontend security: XSS and CSP",
+          "focus": "Attack surface of a React app.",
+          "path": "react/43-frontend-security-xss-and-csp.md"
+        }
+      ]
     },
     {
       "day": 44,
-      "week": 7,
-      "track": "go",
-      "trackIndex": 13,
-      "title": "net/http server anatomy",
-      "question": "Listener, ServeMux routing patterns, handlers and middleware chains.",
-      "reviewFocus": "Missing server timeouts; business logic in middleware.",
-      "path": "go/13-net-http-server-anatomy.md"
+      "step": 5,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Read models and materialized views",
+          "focus": "Building query-optimised data from events or CDC.",
+          "path": "architecture/44-read-models-and-materialized-views.md"
+        },
+        {
+          "track": "go",
+          "title": "Health checks and readiness in Go",
+          "focus": "What each endpoint should actually check.",
+          "path": "go/44-health-checks-and-readiness-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Realtime UIs: WebSockets and SSE",
+          "focus": "Live data, reconnection and state sync.",
+          "path": "react/44-realtime-uis-websockets-and-sse.md"
+        }
+      ]
     },
     {
       "day": 45,
-      "week": 7,
-      "track": "react",
-      "trackIndex": 13,
-      "title": "Rendering strategies",
-      "question": "CSR, SSR, SSG, ISR and streaming: trade-offs for speed, SEO and cost.",
-      "reviewFocus": "Client-side rendering for content that needs SEO or fast first paint.",
-      "path": "react/13-rendering-strategies.md"
+      "step": 6,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Timeouts, retries and backoff",
+          "focus": "Why retries can cause outages, and how jitter and budgets help.",
+          "path": "architecture/45-timeouts-retries-and-backoff.md"
+        },
+        {
+          "track": "go",
+          "title": "Structured logging with slog",
+          "focus": "Context-aware, structured, safe logs.",
+          "path": "go/45-structured-logging-with-slog.md"
+        },
+        {
+          "track": "react",
+          "title": "Offline-first and local-first",
+          "focus": "When the client owns the data.",
+          "path": "react/45-offline-first-and-local-first.md"
+        }
+      ]
     },
     {
       "day": 46,
-      "week": 7,
-      "track": "architecture",
-      "trackIndex": 14,
-      "title": "Backpressure, queues and rate limiting",
-      "question": "Where should a system slow down or say no, and what happens when it doesn't?",
-      "reviewFocus": "Unbounded queues, buffers or goroutine spawning per request.",
-      "path": "architecture/14-backpressure-queues-and-rate-limiting.md"
+      "step": 6,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Circuit breaker",
+          "focus": "Failing fast to protect the system.",
+          "path": "architecture/46-circuit-breaker.md"
+        },
+        {
+          "track": "go",
+          "title": "Metrics and tracing with OpenTelemetry",
+          "focus": "Instrumenting a Go service.",
+          "path": "go/46-metrics-and-tracing-with-opentelemetry.md"
+        },
+        {
+          "track": "react",
+          "title": "Error handling and monitoring",
+          "focus": "From a user's browser to your dashboard.",
+          "path": "react/46-error-handling-and-monitoring.md"
+        }
+      ]
     },
     {
       "day": 47,
-      "week": 7,
-      "track": "go",
-      "trackIndex": 14,
-      "title": "HTTP clients",
-      "question": "Transport, connection pooling and timeouts. Why is http.DefaultClient risky?",
-      "reviewFocus": "Clients with no timeout; response bodies not closed.",
-      "path": "go/14-http-clients.md"
+      "step": 6,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Bulkhead",
+          "focus": "Isolating resources so one failure doesn't sink everything.",
+          "path": "architecture/47-bulkhead.md"
+        },
+        {
+          "track": "go",
+          "title": "Configuration and secrets in Go",
+          "focus": "Env, files, vaults, and validation at startup.",
+          "path": "go/47-configuration-and-secrets-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Feature flags in the frontend",
+          "focus": "Flags, rollouts and cleanup.",
+          "path": "react/47-feature-flags-in-the-frontend.md"
+        }
+      ]
     },
     {
       "day": 48,
-      "week": 7,
-      "track": "react",
-      "trackIndex": 14,
-      "title": "React Server Components",
-      "question": "What runs on the server, what ships to the browser, and the 'use client' boundary.",
-      "reviewFocus": "'use client' at the top of the tree making everything client-side.",
-      "path": "react/14-react-server-components.md"
+      "step": 6,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Rate limiting and backpressure",
+          "focus": "Saying no early and safely.",
+          "path": "architecture/48-rate-limiting-and-backpressure.md"
+        },
+        {
+          "track": "go",
+          "title": "Testing philosophy: table-driven tests",
+          "focus": "What good Go tests look like.",
+          "path": "go/48-testing-philosophy-table-driven-tests.md"
+        },
+        {
+          "track": "react",
+          "title": "Frontend testing strategy",
+          "focus": "Pyramid vs trophy: what to test where.",
+          "path": "react/48-frontend-testing-strategy.md"
+        }
+      ]
     },
     {
       "day": 49,
-      "week": 7,
-      "track": "review",
-      "trackIndex": 7,
-      "title": "Week 7 review: resilience",
-      "question": "Review one real service of yours for missing timeouts, unbounded work and shutdown handling.",
-      "reviewFocus": "",
-      "path": "reviews/week-07.md"
+      "step": 6,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Load balancing and horizontal scaling",
+          "focus": "Statelessness, sticky sessions and autoscaling.",
+          "path": "architecture/49-load-balancing-and-horizontal-scaling.md"
+        },
+        {
+          "track": "go",
+          "title": "Fakes vs mocks",
+          "focus": "Testing through interfaces without brittle mocks.",
+          "path": "go/49-fakes-vs-mocks.md"
+        },
+        {
+          "track": "react",
+          "title": "React Testing Library",
+          "focus": "Testing behaviour, not implementation.",
+          "path": "react/49-react-testing-library.md"
+        }
+      ]
     },
     {
       "day": 50,
-      "week": 8,
-      "track": "architecture",
-      "trackIndex": 15,
-      "title": "Scalability and statelessness",
-      "question": "What must be true to scale a service horizontally? Where do pools and databases become the limit?",
-      "reviewFocus": "In-memory state in a service that runs as several replicas.",
-      "path": "architecture/15-scalability-and-statelessness.md"
+      "step": 6,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Observability as architecture",
+          "focus": "Logs, metrics, traces, SLIs and SLOs designed in.",
+          "path": "architecture/50-observability-as-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "Integration tests with testcontainers",
+          "focus": "Testing against real dependencies.",
+          "path": "go/50-integration-tests-with-testcontainers.md"
+        },
+        {
+          "track": "react",
+          "title": "Mock Service Worker",
+          "focus": "Mocking the network once for tests and dev.",
+          "path": "react/50-mock-service-worker.md"
+        }
+      ]
     },
     {
       "day": 51,
-      "week": 8,
-      "track": "go",
-      "trackIndex": 15,
-      "title": "Service layout and wiring",
-      "question": "cmd/, internal/, and building dependencies in main() with constructor injection.",
-      "reviewFocus": "Global state and hidden singletons instead of injected dependencies.",
-      "path": "go/15-service-layout-and-wiring.md"
+      "step": 6,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Health checks and self-healing",
+          "focus": "Liveness, readiness and what orchestrators do with them.",
+          "path": "architecture/51-health-checks-and-self-healing.md"
+        },
+        {
+          "track": "go",
+          "title": "Testing concurrent code with synctest",
+          "focus": "Deterministic tests for time and goroutines.",
+          "path": "go/51-testing-concurrent-code-with-synctest.md"
+        },
+        {
+          "track": "react",
+          "title": "End-to-end tests with Playwright",
+          "focus": "Covering critical flows.",
+          "path": "react/51-end-to-end-tests-with-playwright.md"
+        }
+      ]
     },
     {
       "day": 52,
-      "week": 8,
-      "track": "react",
-      "trackIndex": 15,
-      "title": "Next.js App Router architecture",
-      "question": "Layouts, nested routes, loading and error files, server functions.",
-      "reviewFocus": "Data fetched on the client that could be fetched on the server.",
-      "path": "react/15-next-js-app-router-architecture.md"
+      "step": 6,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Chaos engineering and resilience testing",
+          "focus": "Proving the design under failure.",
+          "path": "architecture/52-chaos-engineering-and-resilience-testing.md"
+        },
+        {
+          "track": "go",
+          "title": "Reading pprof profiles",
+          "focus": "CPU, heap, block and mutex profiles.",
+          "path": "go/52-reading-pprof-profiles.md"
+        },
+        {
+          "track": "react",
+          "title": "Core Web Vitals",
+          "focus": "LCP, INP, CLS and the architecture behind them.",
+          "path": "react/52-core-web-vitals.md"
+        }
+      ]
     },
     {
       "day": 53,
-      "week": 8,
-      "track": "architecture",
-      "trackIndex": 16,
-      "title": "Observability architecture",
-      "question": "What does each of logs, metrics and traces answer, and how are they correlated?",
-      "reviewFocus": "New code paths with no logs, metrics or trace spans.",
-      "path": "architecture/16-observability-architecture.md"
+      "step": 7,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Security architecture and zero trust",
+          "focus": "Trust boundaries, authn vs authz, mTLS, least privilege.",
+          "path": "architecture/53-security-architecture-and-zero-trust.md"
+        },
+        {
+          "track": "go",
+          "title": "Benchmarks and performance claims",
+          "focus": "b.Loop, benchstat, and honest numbers.",
+          "path": "go/53-benchmarks-and-performance-claims.md"
+        },
+        {
+          "track": "react",
+          "title": "Bundle analysis",
+          "focus": "Finding and cutting what users download.",
+          "path": "react/53-bundle-analysis.md"
+        }
+      ]
     },
     {
       "day": 54,
-      "week": 8,
-      "track": "go",
-      "trackIndex": 16,
-      "title": "Data access in Go",
-      "question": "database/sql vs pgx, transactions, and sqlc vs ORM vs raw SQL.",
-      "reviewFocus": "N+1 queries; transactions not rolled back on error; SQL built with string concat.",
-      "path": "go/16-data-access-in-go.md"
+      "step": 7,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Identity: OAuth 2 and OpenID Connect",
+          "focus": "Flows, tokens and where they belong.",
+          "path": "architecture/54-identity-oauth-2-and-openid-connect.md"
+        },
+        {
+          "track": "go",
+          "title": "Security in Go services",
+          "focus": "Input, TLS, crypto/rand, govulncheck.",
+          "path": "go/54-security-in-go-services.md"
+        },
+        {
+          "track": "react",
+          "title": "Large lists and virtualization",
+          "focus": "Rendering thousands of rows.",
+          "path": "react/54-large-lists-and-virtualization.md"
+        }
+      ]
     },
     {
       "day": 55,
-      "week": 8,
-      "track": "react",
-      "trackIndex": 16,
-      "title": "Routing and code splitting",
-      "question": "How routes map to bundles and what users download.",
-      "reviewFocus": "Heavy libraries imported on every page.",
-      "path": "react/16-routing-and-code-splitting.md"
+      "step": 7,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Multi-tenancy patterns",
+          "focus": "Silo, pool and bridge models.",
+          "path": "architecture/55-multi-tenancy-patterns.md"
+        },
+        {
+          "track": "go",
+          "title": "Authentication middleware in Go",
+          "focus": "Sessions, JWT verification, authorization checks.",
+          "path": "go/55-authentication-middleware-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Micro-frontends",
+          "focus": "When splitting the frontend helps and hurts.",
+          "path": "react/55-micro-frontends.md"
+        }
+      ]
     },
     {
       "day": 56,
-      "week": 8,
-      "track": "review",
-      "trackIndex": 8,
-      "title": "Week 8 review: scaling and rendering",
-      "question": "Review a React app plus API for state placement, statelessness and rendering strategy.",
-      "reviewFocus": "",
-      "path": "reviews/week-08.md"
+      "step": 7,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Deployment patterns: blue-green and canary",
+          "focus": "Releasing safely and rolling back.",
+          "path": "architecture/56-deployment-patterns-blue-green-and-canary.md"
+        },
+        {
+          "track": "go",
+          "title": "Multi-tenancy in Go services",
+          "focus": "Tenant context propagation and enforcement.",
+          "path": "go/56-multi-tenancy-in-go-services.md"
+        },
+        {
+          "track": "react",
+          "title": "Monorepos for frontend and backend",
+          "focus": "Shared packages, tooling and boundaries.",
+          "path": "react/56-monorepos-for-frontend-and-backend.md"
+        }
+      ]
     },
     {
       "day": 57,
-      "week": 9,
-      "track": "architecture",
-      "trackIndex": 17,
-      "title": "Security architecture",
-      "question": "Authentication vs authorization, trust boundaries, mTLS and zero trust.",
-      "reviewFocus": "Authorization enforced only in the UI, or missing on one endpoint.",
-      "path": "architecture/17-security-architecture.md"
+      "step": 7,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Feature flags as architecture",
+          "focus": "Decoupling deploy from release, and the debt they create.",
+          "path": "architecture/57-feature-flags-as-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "Building and containerizing Go",
+          "focus": "ldflags, cross-compiling, distroless images.",
+          "path": "go/57-building-and-containerizing-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Build tooling: what Vite does",
+          "focus": "Dev server, bundling, tree shaking.",
+          "path": "react/57-build-tooling-what-vite-does.md"
+        }
+      ]
     },
     {
       "day": 58,
-      "week": 9,
-      "track": "go",
-      "trackIndex": 17,
-      "title": "JSON and API boundaries",
-      "question": "Struct tags, validation, and why API DTOs differ from domain types.",
-      "reviewFocus": "Domain structs exposed directly as API responses.",
-      "path": "go/17-json-and-api-boundaries.md"
+      "step": 7,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Strangler fig pattern",
+          "focus": "Replacing a legacy system piece by piece.",
+          "path": "architecture/58-strangler-fig-pattern.md"
+        },
+        {
+          "track": "go",
+          "title": "Modular monolith in Go",
+          "focus": "Enforcing module boundaries inside one binary.",
+          "path": "go/58-modular-monolith-in-go.md"
+        },
+        {
+          "track": "react",
+          "title": "Internationalization and theming",
+          "focus": "Cross-cutting concerns in the UI.",
+          "path": "react/58-internationalization-and-theming.md"
+        }
+      ]
     },
     {
       "day": 59,
-      "week": 9,
-      "track": "react",
-      "trackIndex": 17,
-      "title": "State management landscape",
-      "question": "Context, Redux, Zustand, Jotai, signals: what each solves and when you need none.",
-      "reviewFocus": "A global store for state used by one component.",
-      "path": "react/17-state-management-landscape.md"
+      "step": 8,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Fitness functions and evolutionary architecture",
+          "focus": "Automated checks that keep the architecture honest.",
+          "path": "architecture/59-fitness-functions-and-evolutionary-architecture.md"
+        },
+        {
+          "track": "go",
+          "title": "Reading a large Go codebase",
+          "focus": "How to find the architecture in unfamiliar code.",
+          "path": "go/59-reading-a-large-go-codebase.md"
+        },
+        {
+          "track": "react",
+          "title": "Reading a large React codebase",
+          "focus": "Finding the architecture in unfamiliar frontend code.",
+          "path": "react/59-reading-a-large-react-codebase.md"
+        }
+      ]
     },
     {
       "day": 60,
-      "week": 9,
-      "track": "architecture",
-      "trackIndex": 18,
-      "title": "Multi-tenancy",
-      "question": "Shared tables vs schema-per-tenant vs database-per-tenant: isolation, cost and operations.",
-      "reviewFocus": "Queries missing the tenant filter.",
-      "path": "architecture/18-multi-tenancy.md"
-    },
-    {
-      "day": 61,
-      "week": 9,
-      "track": "go",
-      "trackIndex": 18,
-      "title": "Structured logging with slog",
-      "question": "Why structured logs, what to log, and correlating logs with requests.",
-      "reviewFocus": "Logging secrets or personal data; logs with no request context.",
-      "path": "go/18-structured-logging-with-slog.md"
-    },
-    {
-      "day": 62,
-      "week": 9,
-      "track": "react",
-      "trackIndex": 18,
-      "title": "Project structure",
-      "question": "Feature-based folders vs type-based folders, and colocation.",
-      "reviewFocus": "Shared folders full of feature-specific code.",
-      "path": "react/18-project-structure.md"
-    },
-    {
-      "day": 63,
-      "week": 9,
-      "track": "review",
-      "trackIndex": 9,
-      "title": "Week 9 review: observability and security",
-      "question": "Review a PR for telemetry and authorization. Could you debug an outage with it? Is every path authorized?",
-      "reviewFocus": "",
-      "path": "reviews/week-09.md"
-    },
-    {
-      "day": 64,
-      "week": 10,
-      "track": "architecture",
-      "trackIndex": 19,
-      "title": "Configuration, secrets and feature flags",
-      "question": "Where should config and secrets live, how do they rotate, and how do flags get removed?",
-      "reviewFocus": "Secrets in code or logs; flags with no removal plan.",
-      "path": "architecture/19-configuration-secrets-and-feature-flags.md"
-    },
-    {
-      "day": 65,
-      "week": 10,
-      "track": "go",
-      "trackIndex": 19,
-      "title": "Testing philosophy in Go",
-      "question": "Table-driven tests, fakes vs mocks, and when integration tests beat unit tests.",
-      "reviewFocus": "Tests that mock everything and assert implementation details.",
-      "path": "go/19-testing-philosophy-in-go.md"
-    },
-    {
-      "day": 66,
-      "week": 10,
-      "track": "react",
-      "trackIndex": 19,
-      "title": "TypeScript in React",
-      "question": "Typing props, children, events, discriminated unions and generic components.",
-      "reviewFocus": "any, broad optional props, and type assertions hiding bugs.",
-      "path": "react/19-typescript-in-react.md"
-    },
-    {
-      "day": 67,
-      "week": 10,
-      "track": "architecture",
-      "trackIndex": 20,
-      "title": "Deployment architecture",
-      "question": "Containers, Kubernetes, and liveness vs readiness vs startup probes.",
-      "reviewFocus": "Readiness and liveness probes that check the wrong thing.",
-      "path": "architecture/20-deployment-architecture.md"
-    },
-    {
-      "day": 68,
-      "week": 10,
-      "track": "go",
-      "trackIndex": 20,
-      "title": "Graceful shutdown and lifecycle",
-      "question": "What must stop, in what order, when the process gets SIGTERM?",
-      "reviewFocus": "os.Exit or log.Fatal inside library code; no shutdown path for workers.",
-      "path": "go/20-graceful-shutdown-and-lifecycle.md"
-    },
-    {
-      "day": 69,
-      "week": 10,
-      "track": "react",
-      "trackIndex": 20,
-      "title": "Styling and design systems",
-      "question": "Tailwind vs CSS modules vs CSS-in-JS, tokens and component layers.",
-      "reviewFocus": "One-off styles and colors instead of tokens.",
-      "path": "react/20-styling-and-design-systems.md"
-    },
-    {
-      "day": 70,
-      "week": 10,
-      "track": "review",
-      "trackIndex": 10,
-      "title": "Week 10 review: tenancy and config",
-      "question": "Review AI-generated multi-tenant code for tenant leaks, secret handling and flag hygiene.",
-      "reviewFocus": "",
-      "path": "reviews/week-10.md"
-    },
-    {
-      "day": 71,
-      "week": 11,
-      "track": "architecture",
-      "trackIndex": 21,
-      "title": "Delivery: CI/CD, canary, blue-green, rollback",
-      "question": "How does code get to production safely, and how do you undo it?",
-      "reviewFocus": "Changes that cannot be rolled back (data migrations, protocol changes).",
-      "path": "architecture/21-delivery-ci-cd-canary-blue-green-rollback.md"
-    },
-    {
-      "day": 72,
-      "week": 11,
-      "track": "go",
-      "trackIndex": 21,
-      "title": "Reading performance data",
-      "question": "How to read a pprof flamegraph and a benchmark result.",
-      "reviewFocus": "Performance claims with no benchmark or profile behind them.",
-      "path": "go/21-reading-performance-data.md"
-    },
-    {
-      "day": 73,
-      "week": 11,
-      "track": "react",
-      "trackIndex": 21,
-      "title": "Accessibility",
-      "question": "Semantic HTML, focus management and ARIA patterns.",
-      "reviewFocus": "Clickable divs; modals that trap no focus; missing labels.",
-      "path": "react/21-accessibility.md"
-    },
-    {
-      "day": 74,
-      "week": 11,
-      "track": "architecture",
-      "trackIndex": 22,
-      "title": "Frontend\u2013backend architecture",
-      "question": "API contracts, Backend for Frontend, realtime channels between a React app and Go services.",
-      "reviewFocus": "Chatty APIs that need many round trips for one screen.",
-      "path": "architecture/22-frontend-backend-architecture.md"
-    },
-    {
-      "day": 75,
-      "week": 11,
-      "track": "go",
-      "trackIndex": 22,
-      "title": "gRPC and Protocol Buffers",
-      "question": "How protobuf contracts, streaming and deadlines work in Go services.",
-      "reviewFocus": "Breaking proto field numbers; RPCs with no deadline.",
-      "path": "go/22-grpc-and-protocol-buffers.md"
-    },
-    {
-      "day": 76,
-      "week": 11,
-      "track": "react",
-      "trackIndex": 22,
-      "title": "Auth in the browser",
-      "question": "Cookies vs tokens, OAuth with PKCE, CSRF, and how React talks to a Go API securely.",
-      "reviewFocus": "Tokens in localStorage; auth checks only in the frontend.",
-      "path": "react/22-auth-in-the-browser.md"
-    },
-    {
-      "day": 77,
-      "week": 11,
-      "track": "review",
-      "trackIndex": 11,
-      "title": "Week 11 review: delivery",
-      "question": "Review a Dockerfile, CI pipeline and Kubernetes manifests: probes, secrets, rollback path.",
-      "reviewFocus": "",
-      "path": "reviews/week-11.md"
-    },
-    {
-      "day": 78,
-      "week": 12,
-      "track": "architecture",
-      "trackIndex": 23,
-      "title": "IoT and edge architecture",
-      "question": "MQTT, device fleets, and staged OTA rollouts with rollback.",
-      "reviewFocus": "Device updates with no cohort rollout or recovery path.",
-      "path": "architecture/23-iot-and-edge-architecture.md"
-    },
-    {
-      "day": 79,
-      "week": 12,
-      "track": "go",
-      "trackIndex": 23,
-      "title": "Reading unusual Go: iterators, reflection, codegen",
-      "question": "How range-over-func iterators, reflect and go generate work, so you can review code that uses them.",
-      "reviewFocus": "reflect or unsafe used where plain code would do.",
-      "path": "go/23-reading-unusual-go-iterators-reflection-codegen.md"
-    },
-    {
-      "day": 80,
-      "week": 12,
-      "track": "react",
-      "trackIndex": 23,
-      "title": "Testing strategy",
-      "question": "React Testing Library, MSW and Playwright: what to test at each level.",
-      "reviewFocus": "Tests tied to implementation details or snapshot-only tests.",
-      "path": "react/23-testing-strategy.md"
-    },
-    {
-      "day": 81,
-      "week": 12,
-      "track": "architecture",
-      "trackIndex": 24,
-      "title": "Documenting architecture: C4 and ADRs",
-      "question": "How do C4 diagrams and Architecture Decision Records make a system understandable?",
-      "reviewFocus": "Significant decisions merged with no ADR or diagram update.",
-      "path": "architecture/24-documenting-architecture-c4-and-adrs.md"
-    },
-    {
-      "day": 82,
-      "week": 12,
-      "track": "go",
-      "trackIndex": 24,
-      "title": "Idiomatic Go checklist",
-      "question": "What does idiomatic Go look like across everything learned so far?",
-      "reviewFocus": "Code that reads like Java or JavaScript written in Go syntax.",
-      "path": "go/24-idiomatic-go-checklist.md"
-    },
-    {
-      "day": 83,
-      "week": 12,
-      "track": "react",
-      "trackIndex": 24,
-      "title": "Performance and Core Web Vitals",
-      "question": "What LCP, INP and CLS measure and which architecture choices affect them.",
-      "reviewFocus": "Layout shift from late-loading content; long tasks on input.",
-      "path": "react/24-performance-and-core-web-vitals.md"
-    },
-    {
-      "day": 84,
-      "week": 12,
-      "track": "review",
-      "trackIndex": 12,
-      "title": "Week 12 review: the whole picture",
-      "question": "Review a large AI-generated feature end to end with your own checklist. Draw its C4 context and container diagrams.",
-      "reviewFocus": "",
-      "path": "reviews/week-12.md"
+      "step": 8,
+      "articles": [
+        {
+          "track": "architecture",
+          "title": "Architecture reviews and leading decisions",
+          "focus": "Running design reviews, communicating trade-offs, and growing into the architect role.",
+          "path": "architecture/60-architecture-reviews-and-leading-decisions.md"
+        },
+        {
+          "track": "go",
+          "title": "Idiomatic Go review checklist",
+          "focus": "Everything so far as a reviewer's checklist.",
+          "path": "go/60-idiomatic-go-review-checklist.md"
+        },
+        {
+          "track": "react",
+          "title": "React review checklist",
+          "focus": "Everything so far as a reviewer's checklist.",
+          "path": "react/60-react-review-checklist.md"
+        }
+      ]
     }
   ]
 }
