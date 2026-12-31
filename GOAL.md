@@ -6,10 +6,10 @@ Eight steps on the architecture track. Each step has general software architectu
 
 Architects make expensive-to-change decisions on purpose, based on trade-offs.
 
-`█░░░░░░░░░` 1 / 8 days · Days 1–8
+`██░░░░░░░░` 2 / 8 days · Days 1–8
 
 - [x] Day 1: [What software architecture is](architecture/01-what-software-architecture-is.md)
-- [ ] Day 2: Architecture characteristics (quality attributes)
+- [x] Day 2: [Architecture characteristics (quality attributes)](architecture/02-architecture-characteristics-quality-attributes.md)
 - [ ] Day 3: Trade-off analysis
 - [ ] Day 4: Coupling and cohesion at system level
 - [ ] Day 5: Modularity and boundaries

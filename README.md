@@ -6,16 +6,16 @@ Daily reading on the way to becoming a **Software Architect**. Every day has **3
 
 ## Progress
 
-`░░░░░░░░░░░░░░░░░░░░` **1 / 60 days**
+`█░░░░░░░░░░░░░░░░░░░` **2 / 60 days**
 
 **Current step:** 1. Think like an architect  
-**Next day:** Day 2: Architecture characteristics (quality attributes) · Goroutines and the G/M/P scheduler · Component trees and one-way data flow
+**Next day:** Day 3: Trade-off analysis · Memory: stack, heap, escape analysis, GC · What JSX really is
 
-## Today's reading (Day 1)
+## Today's reading (Day 2)
 
-1. **Architecture:** [What software architecture is](architecture/01-what-software-architecture-is.md)
-1. **Go:** [How a Go program runs](go/01-how-a-go-program-runs.md)
-1. **React:** [UI = f(state): render, reconcile, commit](react/01-ui-f-state-render-reconcile-commit.md)
+1. **Architecture:** [Architecture characteristics (quality attributes)](architecture/02-architecture-characteristics-quality-attributes.md)
+1. **Go:** [Goroutines and the G/M/P scheduler](go/02-goroutines-and-the-g-m-p-scheduler.md)
+1. **React:** [Component trees and one-way data flow](react/02-component-trees-and-one-way-data-flow.md)
 
 ## All days in order
 
@@ -25,7 +25,7 @@ Daily reading on the way to becoming a **Software Architect**. Every day has **3
 | Day | Architecture | Go | React | |
 |---|---|---|---|---|
 | 1 | [What software architecture is](architecture/01-what-software-architecture-is.md) | [How a Go program runs](go/01-how-a-go-program-runs.md) | [UI = f(state): render, reconcile, commit](react/01-ui-f-state-render-reconcile-commit.md) | ✅ |
-| 2 | Architecture characteristics (quality attributes) | Goroutines and the G/M/P scheduler | Component trees and one-way data flow |  |
+| 2 | [Architecture characteristics (quality attributes)](architecture/02-architecture-characteristics-quality-attributes.md) | [Goroutines and the G/M/P scheduler](go/02-goroutines-and-the-g-m-p-scheduler.md) | [Component trees and one-way data flow](react/02-component-trees-and-one-way-data-flow.md) | ✅ |
 | 3 | Trade-off analysis | Memory: stack, heap, escape analysis, GC | What JSX really is |  |
 | 4 | Coupling and cohesion at system level | Interfaces: implicit satisfaction | Kinds of state |  |
 | 5 | Modularity and boundaries | Small, consumer-defined interfaces | Keys and identity |  |
