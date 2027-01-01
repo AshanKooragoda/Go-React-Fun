@@ -6,16 +6,16 @@ Daily reading on the way to becoming a **Software Architect**. Every day has **3
 
 ## Progress
 
-`█░░░░░░░░░░░░░░░░░░░` **2 / 60 days**
+`█░░░░░░░░░░░░░░░░░░░` **3 / 60 days**
 
 **Current step:** 1. Think like an architect  
-**Next day:** Day 3: Trade-off analysis · Memory: stack, heap, escape analysis, GC · What JSX really is
+**Next day:** Day 4: Coupling and cohesion at system level · Interfaces: implicit satisfaction · Kinds of state
 
-## Today's reading (Day 2)
+## Today's reading (Day 3)
 
-1. **Architecture:** [Architecture characteristics (quality attributes)](architecture/02-architecture-characteristics-quality-attributes.md)
-1. **Go:** [Goroutines and the G/M/P scheduler](go/02-goroutines-and-the-g-m-p-scheduler.md)
-1. **React:** [Component trees and one-way data flow](react/02-component-trees-and-one-way-data-flow.md)
+1. **Architecture:** [Trade-off analysis](architecture/03-trade-off-analysis.md)
+1. **Go:** [Memory: stack, heap, escape analysis, GC](go/03-memory-stack-heap-escape-analysis-gc.md)
+1. **React:** [What JSX really is](react/03-what-jsx-really-is.md)
 
 ## All days in order
 
@@ -26,7 +26,7 @@ Daily reading on the way to becoming a **Software Architect**. Every day has **3
 |---|---|---|---|---|
 | 1 | [What software architecture is](architecture/01-what-software-architecture-is.md) | [How a Go program runs](go/01-how-a-go-program-runs.md) | [UI = f(state): render, reconcile, commit](react/01-ui-f-state-render-reconcile-commit.md) | ✅ |
 | 2 | [Architecture characteristics (quality attributes)](architecture/02-architecture-characteristics-quality-attributes.md) | [Goroutines and the G/M/P scheduler](go/02-goroutines-and-the-g-m-p-scheduler.md) | [Component trees and one-way data flow](react/02-component-trees-and-one-way-data-flow.md) | ✅ |
-| 3 | Trade-off analysis | Memory: stack, heap, escape analysis, GC | What JSX really is |  |
+| 3 | [Trade-off analysis](architecture/03-trade-off-analysis.md) | [Memory: stack, heap, escape analysis, GC](go/03-memory-stack-heap-escape-analysis-gc.md) | [What JSX really is](react/03-what-jsx-really-is.md) | ✅ |
 | 4 | Coupling and cohesion at system level | Interfaces: implicit satisfaction | Kinds of state |  |
 | 5 | Modularity and boundaries | Small, consumer-defined interfaces | Keys and identity |  |
 | 6 | SOLID at architecture scale | Composition and embedding | Effects: synchronizing with the outside world |  |
