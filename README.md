@@ -6,16 +6,16 @@ Daily reading on the way to becoming a **Software Architect**. Every day has **3
 
 ## Progress
 
-`█░░░░░░░░░░░░░░░░░░░` **3 / 60 days**
+`█░░░░░░░░░░░░░░░░░░░` **4 / 60 days**
 
 **Current step:** 1. Think like an architect  
-**Next day:** Day 4: Coupling and cohesion at system level · Interfaces: implicit satisfaction · Kinds of state
+**Next day:** Day 5: Modularity and boundaries · Small, consumer-defined interfaces · Keys and identity
 
-## Today's reading (Day 3)
+## Today's reading (Day 4)
 
-1. **Architecture:** [Trade-off analysis](architecture/03-trade-off-analysis.md)
-1. **Go:** [Memory: stack, heap, escape analysis, GC](go/03-memory-stack-heap-escape-analysis-gc.md)
-1. **React:** [What JSX really is](react/03-what-jsx-really-is.md)
+1. **Architecture:** [Coupling and cohesion at system level](architecture/04-coupling-and-cohesion-at-system-level.md)
+1. **Go:** [Interfaces: implicit satisfaction](go/04-interfaces-implicit-satisfaction.md)
+1. **React:** [Kinds of state](react/04-kinds-of-state.md)
 
 ## All days in order
 
@@ -27,7 +27,7 @@ Daily reading on the way to becoming a **Software Architect**. Every day has **3
 | 1 | [What software architecture is](architecture/01-what-software-architecture-is.md) | [How a Go program runs](go/01-how-a-go-program-runs.md) | [UI = f(state): render, reconcile, commit](react/01-ui-f-state-render-reconcile-commit.md) | ✅ |
 | 2 | [Architecture characteristics (quality attributes)](architecture/02-architecture-characteristics-quality-attributes.md) | [Goroutines and the G/M/P scheduler](go/02-goroutines-and-the-g-m-p-scheduler.md) | [Component trees and one-way data flow](react/02-component-trees-and-one-way-data-flow.md) | ✅ |
 | 3 | [Trade-off analysis](architecture/03-trade-off-analysis.md) | [Memory: stack, heap, escape analysis, GC](go/03-memory-stack-heap-escape-analysis-gc.md) | [What JSX really is](react/03-what-jsx-really-is.md) | ✅ |
-| 4 | Coupling and cohesion at system level | Interfaces: implicit satisfaction | Kinds of state |  |
+| 4 | [Coupling and cohesion at system level](architecture/04-coupling-and-cohesion-at-system-level.md) | [Interfaces: implicit satisfaction](go/04-interfaces-implicit-satisfaction.md) | [Kinds of state](react/04-kinds-of-state.md) | ✅ |
 | 5 | Modularity and boundaries | Small, consumer-defined interfaces | Keys and identity |  |
 | 6 | SOLID at architecture scale | Composition and embedding | Effects: synchronizing with the outside world |  |
 | 7 | C4 model: describing architecture | Error handling and wrapping | Rules of hooks and custom hooks |  |
